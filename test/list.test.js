@@ -13,7 +13,7 @@ const lines = readme.split('\n');
 const OPEN = ['MIT', 'Apache-2.0', 'BSD', 'GPL-3.0', 'AGPL-3.0'];
 const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
 const SA_SECTION = 'Source available, not open source';
-const NOT_LISTS = ['How to read this list', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
+const NOT_LISTS = ['How to read this list', 'Starter stacks', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
 const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\) - (.+\.) `([^`]+)`$/;
 
 function sections() {
@@ -89,6 +89,37 @@ test('the contents list matches the sections, in order', () => {
   const want = all.filter((s) => !['How to read this list', 'Contents', 'Who keeps this list'].includes(s.name));
   assert.deepStrictEqual(linked.map((m) => m[1]), want.map((s) => s.name));
   for (const m of linked) assert.strictEqual(m[2], slug(m[1]));
+});
+
+test('starter stacks name only listed projects, with the right section and license', () => {
+  const byName = new Map();
+  for (const s of lists) for (const e of s.entries) byName.set(e.name, { section: s.name, license: e.license });
+  assert.ok(byName.size >= 60, 'the format test fills the entries first');
+  const start = lines.indexOf('## Starter stacks');
+  const end = lines.indexOf('## Contents');
+  assert.ok(start > lines.indexOf('## How to read this list') && end > start, 'section is in place');
+  const body = lines.slice(start + 1, end);
+  assert.ok(body.some((l) => l.includes('examples, not recommendations or reviews')), 'the plain note is there');
+  const stacks = body.filter((l) => l.startsWith('### '));
+  assert.strictEqual(stacks.length, 3);
+  const ROW = /^\| ([^|]+) \| \[([^\]]+)\]\(#([^)]+)\)( \(source available\))? \| `([^`]+)` \|$/;
+  let rows = 0;
+  for (const l of body) {
+    if (!l.startsWith('|') || l === '| Job | Project | License |' || l === '| --- | --- | --- |') continue;
+    const m = ROW.exec(l);
+    assert.ok(m, `bad stack row: ${l}`);
+    const entry = byName.get(m[2]);
+    assert.ok(entry, `"${m[2]}" is in a stack but not on the list`);
+    assert.strictEqual(m[3], slug(entry.section), `${m[2]} links to its own section`);
+    assert.strictEqual(m[5], entry.license, `${m[2]} shows the license from its entry`);
+    const sourceAvailable = entry.section === SA_SECTION || SOURCE_AVAILABLE.includes(entry.license);
+    assert.strictEqual(Boolean(m[4]), sourceAvailable, `${m[2]}: "(source available)" label must match its section`);
+    rows += 1;
+  }
+  assert.ok(rows >= 9, 'each stack has rows');
+  // No link in this section may skip the row check above.
+  const links = body.join('\n').match(/\]\(/g) || [];
+  assert.strictEqual(links.length, rows, 'every link in this section is a checked row');
 });
 
 test('every link is https and points where the list allows', () => {

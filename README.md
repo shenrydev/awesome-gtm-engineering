@@ -15,8 +15,56 @@ Every project here has public source code you can read and run yourself. Each en
 
 Licenses were last checked on December 27, 2026.
 
+## Starter stacks
+
+Three example stacks built only from projects on this list. They show how the sections fit together. They are examples, not recommendations or reviews: nobody here has tested these projects together, and a listing is not an endorsement. Each project name links to its section, where you will find the project's own link. Read the license before you build on any of them.
+
+A source available project may appear in a stack only with "(source available)" after its name. A check enforces that, and that every project named here is on the list with the same license.
+
+### Solo founder
+
+One person covering sales and marketing.
+
+| Job | Project | License |
+| --- | --- | --- |
+| Keep contacts and deals | [Twenty](#crm) | `AGPL-3.0` |
+| Let people book a meeting | [Cal.com](#scheduling-forms-and-chat) | `MIT` |
+| Send a newsletter | [listmonk](#email-and-marketing-automation) | `AGPL-3.0` |
+| See where visitors come from | [Plausible Analytics](#web-and-product-analytics) | `AGPL-3.0` |
+| Shorten and count campaign links | [Kutt](#links-and-campaign-tracking) | `MIT` |
+| Get a proposal signed | [Documenso](#documents-and-e-signature) | `AGPL-3.0` |
+
+### Small sales team
+
+A few reps sharing one pipeline.
+
+| Job | Project | License |
+| --- | --- | --- |
+| Run the pipeline | [EspoCRM](#crm) | `AGPL-3.0` |
+| Answer chat and email in one inbox | [Chatwoot](#scheduling-forms-and-chat) | `MIT` |
+| Find duplicate records in a CRM export | [CRM Dedupe Auditor](#data-quality-and-deduplication) | `MIT` |
+| Measure how fast new leads get an answer | [Speed-to-Lead Calculator](#revops-calculators-and-audits) | `MIT` |
+| Connect the apps the team uses | [Activepieces](#workflow-automation) | `MIT` |
+| Share a deck and see who viewed it | [Papermark](#documents-and-e-signature) | `AGPL-3.0` |
+| Give everyone the same dashboard | [Metabase](#dashboards-and-reporting) | `AGPL-3.0` |
+
+### Data-first RevOps
+
+A team that keeps its revenue data in a warehouse.
+
+| Job | Project | License |
+| --- | --- | --- |
+| Load data from business apps | [dlt](#data-pipelines-and-modeling) | `Apache-2.0` |
+| Model it with SQL in version control | [dbt Core](#data-pipelines-and-modeling) | `Apache-2.0` |
+| Test the data before it reaches a report | [Great Expectations](#data-quality-and-deduplication) | `Apache-2.0` |
+| Match records across systems | [Splink](#data-quality-and-deduplication) | `MIT` |
+| Run the jobs on a schedule | [Kestra](#workflow-automation) | `Apache-2.0` |
+| Build dashboards on the models | [Lightdash](#dashboards-and-reporting) | `MIT` |
+| Read experiment results from the warehouse | [GrowthBook](#experiments-and-feature-flags) | `MIT` |
+
 ## Contents
 
+- [Starter stacks](#starter-stacks)
 - [CRM](#crm)
 - [Data quality and deduplication](#data-quality-and-deduplication)
 - [Email and marketing automation](#email-and-marketing-automation)
