@@ -1,0 +1,125 @@
+'use strict';
+// Checks the list in README.md: format, order, duplicates, licenses and links.
+// No network is used. Run with: node --test
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+const lines = readme.split('\n');
+
+const OPEN = ['MIT', 'Apache-2.0', 'BSD', 'GPL-3.0', 'AGPL-3.0'];
+const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
+const SA_SECTION = 'Source available, not open source';
+const NOT_LISTS = ['How to read this list', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
+const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\) - (.+\.) `([^`]+)`$/;
+
+function sections() {
+  const out = [];
+  let cur = null;
+  for (const line of lines) {
+    const h = /^## (.+)$/.exec(line);
+    if (h) { cur = { name: h[1], entries: [], bullets: [] }; out.push(cur); continue; }
+    if (cur && line.startsWith('- ')) cur.bullets.push(line);
+  }
+  return out;
+}
+function slug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
+}
+const all = sections();
+const lists = all.filter((s) => !NOT_LISTS.includes(s.name));
+
+test('every list section has at least one entry', () => {
+  assert.ok(lists.length >= 10);
+  for (const s of lists) assert.ok(s.bullets.length >= 1, s.name);
+});
+
+test('every entry follows the format', () => {
+  for (const s of lists) {
+    for (const b of s.bullets) {
+      const m = ENTRY.exec(b);
+      assert.ok(m, `bad entry in "${s.name}": ${b}`);
+      s.entries.push({ name: m[1], url: m[2], text: m[3], license: m[4] });
+      assert.ok(m[3].length <= 140, `description too long: ${m[1]}`);
+      assert.ok(/^[A-Z]/.test(m[3]), `description starts with a capital: ${m[1]}`);
+      assert.ok(!/\.\.$/.test(m[3]), `one full stop: ${m[1]}`);
+    }
+  }
+});
+
+test('entries are in alphabetical order inside each section', () => {
+  for (const s of lists) {
+    const names = s.entries.map((e) => e.name.toLowerCase());
+    const sorted = names.slice().sort((a, b) => a.localeCompare(b, 'en'));
+    assert.deepStrictEqual(names, sorted, s.name);
+  }
+});
+
+test('no project is listed twice', () => {
+  const seen = new Set();
+  const names = new Set();
+  for (const s of lists) {
+    for (const e of s.entries) {
+      const key = e.url.toLowerCase();
+      assert.ok(!seen.has(key), `duplicate link: ${e.url}`);
+      seen.add(key);
+      assert.ok(!names.has(e.name.toLowerCase()), `duplicate name: ${e.name}`);
+      names.add(e.name.toLowerCase());
+    }
+  }
+  assert.ok(seen.size >= 60);
+});
+
+test('open source sections hold only open source licenses', () => {
+  for (const s of lists) {
+    const allowed = s.name === SA_SECTION ? SOURCE_AVAILABLE : OPEN;
+    for (const e of s.entries) {
+      assert.ok(allowed.includes(e.license), `${e.name} has "${e.license}" in "${s.name}"`);
+    }
+  }
+});
+
+test('the contents list matches the sections, in order', () => {
+  const contents = all.find((s) => s.name === 'Contents');
+  const linked = contents.bullets.map((b) => /^- \[([^\]]+)\]\(#([^)]+)\)$/.exec(b));
+  for (const m of linked) assert.ok(m, 'contents line format');
+  const want = all.filter((s) => !['How to read this list', 'Contents', 'Who keeps this list'].includes(s.name));
+  assert.deepStrictEqual(linked.map((m) => m[1]), want.map((s) => s.name));
+  for (const m of linked) assert.strictEqual(m[2], slug(m[1]));
+});
+
+test('every link is https and points where the list allows', () => {
+  const urls = readme.match(/\]\(([^)]+)\)/g).map((u) => u.slice(2, -1));
+  for (const u of urls) {
+    if (u.startsWith('#') || u === 'CONTRIBUTING.md' || u === 'LICENSE') continue;
+    assert.ok(u.startsWith('https://github.com/') || u.startsWith('https://seankhenry.com/'), u);
+  }
+  assert.ok(!/http:\/\//.test(readme));
+});
+
+test('no long dashes, tabs or trailing spaces in any text file', () => {
+  const files = ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'package.json',
+    '.github/ISSUE_TEMPLATE/suggest_a_tool.md', '.github/ISSUE_TEMPLATE/fix_an_entry.md',
+    '.github/ISSUE_TEMPLATE/config.yml', '.github/workflows/test.yml', 'test/list.test.js'];
+  for (const f of files) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(!/[\u2013\u2014]/.test(text), `long dash in ${f}`);
+    assert.ok(!/\t/.test(text), `tab in ${f}`);
+    assert.ok(!/ +$/m.test(text), `trailing space in ${f}`);
+  }
+});
+
+test('the list carries no scripts, images or tracking', () => {
+  assert.ok(!/<script|<img|<iframe|!\[/i.test(readme));
+  assert.ok(!/utm_|[?&]ref=/i.test(readme));
+});
+
+test('the package has no dependencies and no install scripts', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  assert.strictEqual(pkg.dependencies, undefined);
+  assert.strictEqual(pkg.devDependencies, undefined);
+  assert.deepStrictEqual(Object.keys(pkg.scripts), ['test']);
+});
