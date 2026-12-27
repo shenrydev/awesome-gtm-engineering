@@ -259,8 +259,8 @@ Small tools that answer one revenue question from a file.
 
 Give a coding agent or an assistant real GTM jobs to do on your own files.
 
-- [GTM Agent Skills](https://github.com/shenrydev/gtm-agent-skills) - Ten skills that teach a coding agent pipeline hygiene, lead routing audits and other RevOps jobs. `MIT`
-- [GTM MCP Server](https://github.com/shenrydev/GTMMCPserver) - A read-only local server with eleven tools for auditing CRM exports. `MIT`
+- [GTM Agent Skills](https://github.com/shenrydev/gtm-agent-skills) - Twelve skills that teach a coding agent pipeline hygiene, lead routing audits and other RevOps jobs. `MIT`
+- [GTM MCP Server](https://github.com/shenrydev/GTMMCPserver) - A read-only local server with thirteen tools for auditing CRM exports. `MIT`
 - [RevOps Plugin for Claude Code](https://github.com/shenrydev/RevOpspluginforClaudeCode) - Skills, an analyst agent and a local server in one install. `MIT`
 
 ## Source available, not open source
