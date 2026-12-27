@@ -32,6 +32,8 @@ Rules the check enforces:
 - The license label is one of `MIT`, `Apache-2.0`, `BSD`, `GPL-3.0`, `AGPL-3.0`. In the source available section it is `Elastic-2.0`, `Sustainable Use License` or `FSL-1.1`.
 - Entries are in alphabetical order inside their section.
 - A project appears once.
+- The "At a glance" counts match the list.
+- Every project in a starter stack is on the list, with the same license.
 - No long dashes, images, tracking parameters or referral links.
 
 Write the description yourself. Say what the tool does, not how good it is. No "best", "powerful" or "blazing fast".
@@ -43,6 +45,20 @@ You need Node 20 or newer. There is nothing to install.
 ```bash
 node --test
 ```
+
+## Update the counts
+
+The README has an "At a glance" table with the number of projects per section and per license. When you add, move or remove an entry, print the new tables and paste them over the old ones, under the "At a glance" heading:
+
+```bash
+node scripts/stats.js --markdown
+```
+
+Run it without `--markdown` to see the counts as plain text. The script reads `README.md` and nothing else, writes no file and uses no network. The check fails if the table and the list disagree.
+
+## Starter stacks
+
+The "Starter stacks" section shows example stacks made only of projects already on the list. If you change one, each row links the project name to its section and repeats the license from its entry. A source available project needs "(source available)" after its name. Stacks are examples, not recommendations, so keep the wording neutral.
 
 ## If you are connected to the project
 
