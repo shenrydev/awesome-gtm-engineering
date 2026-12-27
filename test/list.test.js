@@ -1,5 +1,6 @@
 'use strict';
-// Checks the list in README.md: format, order, duplicates, licenses and links.
+// Checks the list in README.md: format, order, duplicates, licenses, links,
+// the starter stacks and the counts.
 // No network is used. Run with: node --test
 const test = require('node:test');
 const assert = require('node:assert');
@@ -13,7 +14,7 @@ const lines = readme.split('\n');
 const OPEN = ['MIT', 'Apache-2.0', 'BSD', 'GPL-3.0', 'AGPL-3.0'];
 const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
 const SA_SECTION = 'Source available, not open source';
-const NOT_LISTS = ['How to read this list', 'Starter stacks', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
+const NOT_LISTS = ['How to read this list', 'Starter stacks', 'At a glance', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
 const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\) - (.+\.) `([^`]+)`$/;
 
 function sections() {
@@ -30,6 +31,7 @@ function slug(name) {
   return name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
 }
 const all = sections();
+const stats = require('../scripts/stats.js');
 const lists = all.filter((s) => !NOT_LISTS.includes(s.name));
 
 test('every list section has at least one entry', () => {
@@ -96,7 +98,7 @@ test('starter stacks name only listed projects, with the right section and licen
   for (const s of lists) for (const e of s.entries) byName.set(e.name, { section: s.name, license: e.license });
   assert.ok(byName.size >= 60, 'the format test fills the entries first');
   const start = lines.indexOf('## Starter stacks');
-  const end = lines.indexOf('## Contents');
+  const end = lines.findIndex((l, i) => i > start && l.startsWith('## '));
   assert.ok(start > lines.indexOf('## How to read this list') && end > start, 'section is in place');
   const body = lines.slice(start + 1, end);
   assert.ok(body.some((l) => l.includes('examples, not recommendations or reviews')), 'the plain note is there');
@@ -122,6 +124,39 @@ test('starter stacks name only listed projects, with the right section and licen
   assert.strictEqual(links.length, rows, 'every link in this section is a checked row');
 });
 
+test('the at a glance tables match what the stats script computes', () => {
+  const s = stats.compute(readme);
+  // The script must agree with this file's own reading of the list.
+  assert.strictEqual(s.total, lists.reduce((n, l) => n + l.bullets.length, 0));
+  assert.deepStrictEqual(s.sections.map((x) => [x.name, x.count]), lists.map((l) => [l.name, l.bullets.length]));
+  assert.strictEqual(s.licenses.reduce((n, l) => n + l.count, 0), s.total);
+  assert.strictEqual(s.openSource + s.sourceAvailable, s.total);
+  assert.strictEqual(s.sourceAvailable, lists.find((l) => l.name === SA_SECTION).bullets.length);
+  // Line endings do not matter: compare line by line.
+  const text = lines.map((l) => l.replace(/\r$/, ''));
+  const start = text.indexOf('## At a glance');
+  assert.ok(start > text.indexOf('## Starter stacks') && start < text.indexOf('## Contents'), 'section is in place');
+  const want = stats.markdown(s).split('\n');
+  assert.deepStrictEqual(text.slice(start + 2, start + 2 + want.length), want,
+    'README is out of date: paste the output of "node scripts/stats.js --markdown" under "## At a glance"');
+  // Nothing else in the section may look like a table row.
+  const end = text.indexOf('## Contents');
+  const tableRows = text.slice(start, end).filter((l) => l.startsWith('|')).length;
+  assert.strictEqual(tableRows, want.filter((l) => l.startsWith('|')).length);
+});
+
+test('the stats script reads one file, writes nothing and uses no network', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'stats.js'), 'utf8');
+  const required = (src.match(/require\(([^)]*)\)/g) || []).sort();
+  assert.deepStrictEqual(required, ["require('node:fs')", "require('node:path')"]);
+  assert.ok(!/\bimport\b/.test(src), 'no import');
+  const fsCalls = src.match(/\bfs\.\w+/g) || [];
+  assert.deepStrictEqual(fsCalls, ['fs.readFileSync'], 'one read, no writes');
+  assert.ok(/readFileSync\(path\.join\(__dirname, '\.\.', 'README\.md'\), 'utf8'\)/.test(src), 'reads README.md only');
+  assert.ok(!/fetch|XMLHttpRequest|WebSocket|eval\(|new Function|process\.env|process\.stdin/.test(src));
+  assert.ok(!/child_process|node:(http|https|net|dns|tls|dgram|vm|worker_threads)/.test(src));
+});
+
 test('every link is https and points where the list allows', () => {
   const urls = readme.match(/\]\(([^)]+)\)/g).map((u) => u.slice(2, -1));
   for (const u of urls) {
@@ -134,7 +169,7 @@ test('every link is https and points where the list allows', () => {
 test('no long dashes, tabs or trailing spaces in any text file', () => {
   const files = ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'package.json',
     '.github/ISSUE_TEMPLATE/suggest_a_tool.md', '.github/ISSUE_TEMPLATE/fix_an_entry.md',
-    '.github/ISSUE_TEMPLATE/config.yml', '.github/workflows/test.yml', 'test/list.test.js'];
+    '.github/ISSUE_TEMPLATE/config.yml', '.github/workflows/test.yml', 'test/list.test.js', 'scripts/stats.js'];
   for (const f of files) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.ok(!/[\u2013\u2014]/.test(text), `long dash in ${f}`);

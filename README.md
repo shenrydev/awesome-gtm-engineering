@@ -62,9 +62,47 @@ A team that keeps its revenue data in a warehouse.
 | Build dashboards on the models | [Lightdash](#dashboards-and-reporting) | `MIT` |
 | Read experiment results from the warehouse | [GrowthBook](#experiments-and-feature-flags) | `MIT` |
 
+## At a glance
+
+65 projects in 17 sections: 60 open source, 5 source available.
+
+| Section | Projects |
+| --- | ---: |
+| CRM | 6 |
+| Data quality and deduplication | 7 |
+| Email and marketing automation | 5 |
+| Web and product analytics | 5 |
+| Dashboards and reporting | 6 |
+| Data pipelines and modeling | 4 |
+| Workflow automation | 4 |
+| Scheduling, forms and chat | 4 |
+| Links and campaign tracking | 4 |
+| Social media | 1 |
+| Documents and e-signature | 3 |
+| Billing and usage | 2 |
+| Experiments and feature flags | 2 |
+| Voice agents | 2 |
+| RevOps calculators and audits | 2 |
+| Agent skills and MCP servers for GTM | 3 |
+| Source available, not open source | 5 |
+
+| License | Projects |
+| --- | ---: |
+| MIT | 26 |
+| AGPL-3.0 | 21 |
+| Apache-2.0 | 8 |
+| BSD | 3 |
+| Elastic-2.0 | 2 |
+| GPL-3.0 | 2 |
+| Sustainable Use License | 2 |
+| FSL-1.1 | 1 |
+
+These counts come from `node scripts/stats.js`, which reads this file and nothing else. A check fails if the tables and the list disagree.
+
 ## Contents
 
 - [Starter stacks](#starter-stacks)
+- [At a glance](#at-a-glance)
 - [CRM](#crm)
 - [Data quality and deduplication](#data-quality-and-deduplication)
 - [Email and marketing automation](#email-and-marketing-automation)
