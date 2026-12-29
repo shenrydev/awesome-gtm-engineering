@@ -64,7 +64,7 @@ A team that keeps its revenue data in a warehouse.
 
 ## At a glance
 
-65 projects in 17 sections: 60 open source, 5 source available.
+70 projects in 17 sections: 65 open source, 5 source available.
 
 | Section | Projects |
 | --- | ---: |
@@ -82,13 +82,13 @@ A team that keeps its revenue data in a warehouse.
 | Billing and usage | 2 |
 | Experiments and feature flags | 2 |
 | Voice agents | 2 |
-| RevOps calculators and audits | 2 |
-| Agent skills and MCP servers for GTM | 3 |
+| RevOps calculators and audits | 6 |
+| Agent skills and MCP servers for GTM | 4 |
 | Source available, not open source | 5 |
 
 | License | Projects |
 | --- | ---: |
-| MIT | 26 |
+| MIT | 31 |
 | AGPL-3.0 | 21 |
 | Apache-2.0 | 8 |
 | BSD | 3 |
@@ -250,15 +250,20 @@ Frameworks for building an agent that can answer or place a call.
 
 ## RevOps calculators and audits
 
-Small tools that answer one revenue question from a file.
+Small tools that answer one revenue question from a file or a few numbers.
 
+- [GTM Systems Scorecard](https://github.com/shenrydev/GTM-Systems-Scorecard) - Grades your go-to-market systems from 30 questions and ranks the gaps to fix first, in the browser. `MIT`
+- [ICP Account Scorer](https://github.com/shenrydev/ICP-account-scorer) - Scores every account in a CSV from 0 to 100 against your ideal customer profile, with a tier and the reasons. `MIT`
+- [Pipeline Coverage Calculator](https://github.com/shenrydev/pipeline-coverage-calculator) - Shows whether open pipeline covers the target, how much more is needed and the last day to create it. `MIT`
 - [Rev Share and Payout Calculator](https://github.com/shenrydev/rev-share-payout-calculator) - Works out partner payouts, tiers, holds and statements from one CSV, in the browser. `MIT`
+- [Reverse Funnel Calculator](https://github.com/shenrydev/reverse-funnel-calculator) - Works back from a revenue target to the deals, meetings and leads needed and the dates they must exist. `MIT`
 - [Speed-to-Lead Calculator](https://github.com/shenrydev/speed-to-lead-calculator) - Measures how fast a team answers new leads and what the delay costs, in the browser. `MIT`
 
 ## Agent skills and MCP servers for GTM
 
 Give a coding agent or an assistant real GTM jobs to do on your own files.
 
+- [Agent Guardrail Starter](https://github.com/shenrydev/agent-guardrail-starter) - Puts a plan, limits, approval, a receipt and an undo between an agent and changes to CRM records. `MIT`
 - [GTM Agent Skills](https://github.com/shenrydev/gtm-agent-skills) - Twelve skills that teach a coding agent pipeline hygiene, lead routing audits and other RevOps jobs. `MIT`
 - [GTM MCP Server](https://github.com/shenrydev/GTMMCPserver) - A read-only local server with thirteen tools for auditing CRM exports. `MIT`
 - [RevOps Plugin for Claude Code](https://github.com/shenrydev/RevOpspluginforClaudeCode) - Skills, an analyst agent and a local server in one install. `MIT`
