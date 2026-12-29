@@ -12,6 +12,7 @@ Every project here has public source code you can read and run yourself. Each en
 - **Source available is not open source.** Those projects sit in [their own section](#source-available-not-open-source), with the reason.
 - **No rankings and no star counts.** Entries are in alphabetical order inside each section.
 - **Not an endorsement.** Being listed means the project fits the list. It is not a review, and no project paid or asked to be here.
+- **The maintainer's own tools are on the list.** They are named under [Who keeps this list](#who-keeps-this-list) and follow the same rules as every other entry.
 
 Licenses were last checked on December 27, 2026.
 
@@ -284,7 +285,22 @@ Know a project that belongs here, or see an entry that is out of date? See [CONT
 
 ## Who keeps this list
 
-Sean Henry maintains it, along with seven free GTM tools that appear above. More about each at [seankhenry.com/tools](https://seankhenry.com/tools).
+Sean Henry maintains it. These entries above are the maintainer's own tools, all `MIT`, and each links to a repository under github.com/shenrydev:
+
+- Agent Guardrail Starter
+- CRM Dedupe Auditor
+- Dedupe CLI
+- GTM Agent Skills
+- GTM MCP Server
+- GTM Systems Scorecard
+- ICP Account Scorer
+- Pipeline Coverage Calculator
+- Rev Share and Payout Calculator
+- Reverse Funnel Calculator
+- RevOps Plugin for Claude Code
+- Speed-to-Lead Calculator
+
+They are held to the same rules as every other entry. A check fails if any of them is on the list and not named here. More about each at [seankhenry.com](https://seankhenry.com/#tools).
 
 ## License
 

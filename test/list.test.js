@@ -124,6 +124,30 @@ test('starter stacks name only listed projects, with the right section and licen
   assert.strictEqual(links.length, rows, 'every link in this section is a checked row');
 });
 
+test("the maintainer's own tools are all named under who keeps this list", () => {
+  const own = [];
+  for (const s of lists) {
+    for (const e of s.entries) {
+      if (!/^https:\/\/github\.com\/shenrydev\//i.test(e.url)) continue;
+      own.push(e.name);
+      assert.strictEqual(e.license, 'MIT', `${e.name} is MIT`);
+    }
+  }
+  assert.ok(own.length >= 12, 'the format test fills the entries first');
+  const who = all.find((s) => s.name === 'Who keeps this list');
+  const named = who.bullets.map((b) => b.replace(/\r$/, '').slice(2));
+  // Same names, no extras, no repeats, in alphabetical order.
+  const sorted = own.slice().sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), 'en'));
+  assert.deepStrictEqual(named, sorted);
+  // The reading guide points at that section, and no count of tools is written out.
+  const guide = all.find((s) => s.name === 'How to read this list');
+  assert.ok(guide.bullets.some((b) => b.includes("maintainer's own tools") && b.includes('(#who-keeps-this-list)')));
+  const start = lines.indexOf('## Who keeps this list');
+  const end = lines.findIndex((l, i) => i > start && l.startsWith('## '));
+  const body = lines.slice(start + 1, end).join(' ');
+  assert.ok(!/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen) (free |GTM |of )/i.test(body), 'no tool count');
+});
+
 test('the at a glance tables match what the stats script computes', () => {
   const s = stats.compute(readme);
   // The script must agree with this file's own reading of the list.
