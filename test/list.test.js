@@ -33,6 +33,21 @@ function slug(name) {
 const all = sections();
 const stats = require('../scripts/stats.js');
 const lists = all.filter((s) => !NOT_LISTS.includes(s.name));
+// The entries are read here, when the file loads, so every test below can run
+// alone. A bullet that does not fit the format is left out here and fails the
+// format test.
+for (const s of lists) {
+  for (const b of s.bullets) {
+    const m = ENTRY.exec(b);
+    if (m) s.entries.push({ name: m[1], url: m[2], text: m[3], license: m[4] });
+  }
+}
+
+test('the entries are read when the file loads, so each test stands alone', () => {
+  // This test comes first on purpose: nothing has run before it.
+  for (const s of lists) assert.strictEqual(s.entries.length, s.bullets.length, s.name);
+  assert.ok(lists.reduce((n, s) => n + s.entries.length, 0) >= 60);
+});
 
 test('every list section has at least one entry', () => {
   assert.ok(lists.length >= 10);
@@ -44,7 +59,6 @@ test('every entry follows the format', () => {
     for (const b of s.bullets) {
       const m = ENTRY.exec(b);
       assert.ok(m, `bad entry in "${s.name}": ${b}`);
-      s.entries.push({ name: m[1], url: m[2], text: m[3], license: m[4] });
       assert.ok(m[3].length <= 140, `description too long: ${m[1]}`);
       assert.ok(/^[A-Z]/.test(m[3]), `description starts with a capital: ${m[1]}`);
       assert.ok(!/\.\.$/.test(m[3]), `one full stop: ${m[1]}`);
@@ -96,7 +110,7 @@ test('the contents list matches the sections, in order', () => {
 test('starter stacks name only listed projects, with the right section and license', () => {
   const byName = new Map();
   for (const s of lists) for (const e of s.entries) byName.set(e.name, { section: s.name, license: e.license });
-  assert.ok(byName.size >= 60, 'the format test fills the entries first');
+  assert.ok(byName.size >= 60, 'the entries are read');
   const start = lines.indexOf('## Starter stacks');
   const end = lines.findIndex((l, i) => i > start && l.startsWith('## '));
   assert.ok(start > lines.indexOf('## How to read this list') && end > start, 'section is in place');
@@ -133,7 +147,7 @@ test("the maintainer's own tools are all named under who keeps this list", () =>
       assert.strictEqual(e.license, 'MIT', `${e.name} is MIT`);
     }
   }
-  assert.ok(own.length >= 12, 'the format test fills the entries first');
+  assert.ok(own.length >= 12, 'the entries are read');
   const who = all.find((s) => s.name === 'Who keeps this list');
   const named = who.bullets.map((b) => b.replace(/\r$/, '').slice(2));
   // Same names, no extras, no repeats, in alphabetical order.
