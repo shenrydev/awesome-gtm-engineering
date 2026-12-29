@@ -34,6 +34,7 @@ Rules the check enforces:
 - A project appears once.
 - The "At a glance" counts match the list.
 - Every project in a starter stack is on the list, with the same license.
+- Every entry that links to the maintainer's own account is named under "Who keeps this list", and nothing else is named there.
 - No long dashes, images, tracking parameters or referral links.
 
 Write the description yourself. Say what the tool does, not how good it is. No "best", "powerful" or "blazing fast".
