@@ -162,6 +162,22 @@ test("the maintainer's own tools are all named under who keeps this list", () =>
   assert.ok(!/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen) (free |GTM |of )/i.test(body), 'no tool count');
 });
 
+test('the license check note gives a date for every entry, and its counts add up to the list', () => {
+  const notes = lines.map((l) => l.replace(/\r$/, '')).filter((l) => l.startsWith('License checks: '));
+  assert.strictEqual(notes.length, 1, 'one note');
+  // Each part reads "<n> entries ... on <Month> <day>, <year>", so no entry is
+  // covered by a date it was not checked on.
+  const parts = notes[0].match(/\b\d+ entr(y|ies)\b[^.]*? on (January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}/g) || [];
+  assert.ok(parts.length >= 1, 'the note names a count and a date');
+  const counted = parts.reduce((n, part) => n + Number(/^\d+/.exec(part)[0]), 0);
+  const total = lists.reduce((n, l) => n + l.bullets.length, 0);
+  assert.strictEqual(counted, total, 'the note must cover every entry: update it when you add or remove one');
+  const start = lines.indexOf('## How to read this list');
+  const end = lines.findIndex((l, i) => i > start && l.startsWith('## '));
+  assert.ok(lines.indexOf(notes[0]) > start && lines.indexOf(notes[0]) < end, 'the note is in the reading guide');
+  assert.ok(!/Licenses were last checked on/.test(readme), 'no single date for the whole list unless the note says so with a count');
+});
+
 test('the at a glance tables match what the stats script computes', () => {
   const s = stats.compute(readme);
   // The script must agree with this file's own reading of the list.

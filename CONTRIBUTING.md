@@ -57,6 +57,10 @@ node scripts/stats.js --markdown
 
 Run it without `--markdown` to see the counts as plain text. The script reads `README.md` and nothing else, writes no file and uses no network. The check fails if the table and the list disagree.
 
+## Update the license check note
+
+The line that starts with "License checks:" in the README says how many entries were checked on which date. When you add an entry, read the LICENSE file in its repository and add it to the note under the date you read it. When you remove one, lower the count. Do not move the older entries to a new date unless you read their LICENSE files again. The check fails if the counts in the note do not add up to the number of entries.
+
 ## Starter stacks
 
 The "Starter stacks" section shows example stacks made only of projects already on the list. If you change one, each row links the project name to its section and repeats the license from its entry. A source available project needs "(source available)" after its name. Stacks are examples, not recommendations, so keep the wording neutral.

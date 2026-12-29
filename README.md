@@ -14,7 +14,7 @@ Every project here has public source code you can read and run yourself. Each en
 - **Not an endorsement.** Being listed means the project fits the list. It is not a review, and no project paid or asked to be here.
 - **The maintainer's own tools are on the list.** They are named under [Who keeps this list](#who-keeps-this-list) and follow the same rules as every other entry.
 
-Licenses were last checked on December 27, 2026.
+License checks: 65 entries were last checked on December 27, 2026. The 5 entries added on December 29, 2026 were checked that day, each from the LICENSE file in its repository.
 
 ## Starter stacks
 
