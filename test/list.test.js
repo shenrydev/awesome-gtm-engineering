@@ -292,6 +292,19 @@ test('every link is https and points where the list allows', () => {
   assert.ok(!/http:\/\//.test(readme));
 });
 
+test('the security page says where links may go, with the one exception named', () => {
+  const security = fs.readFileSync(path.join(ROOT, 'SECURITY.md'), 'utf8');
+  // What the README really holds: entry links to GitHub, and links to the maintainer's site.
+  const urls = readme.match(/\]\((https:[^)]+)\)/g).map((u) => u.slice(2, -1));
+  const offGitHub = urls.filter((u) => !u.startsWith('https://github.com/'));
+  assert.deepStrictEqual(offGitHub, ['https://seankhenry.com/#tools'], 'one link leaves GitHub');
+  assert.ok(!/A test fails if a link points anywhere else\./.test(security), 'no claim wider than the check');
+  assert.ok(/Every entry links to a project's own GitHub repository/.test(security));
+  assert.ok(security.includes('The one link that is not to GitHub is the link to the maintainer\'s site, seankhenry.com, under "Who keeps this list"'));
+  // Entry links can only be GitHub repositories: the format allows nothing else.
+  for (const s of lists) for (const e of s.entries) assert.ok(e.url.startsWith('https://github.com/'), e.url);
+});
+
 test('no long dashes, tabs or trailing spaces in any text file', () => {
   const files = ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'package.json',
     '.github/ISSUE_TEMPLATE/suggest_a_tool.md', '.github/ISSUE_TEMPLATE/fix_an_entry.md',

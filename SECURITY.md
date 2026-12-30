@@ -12,7 +12,7 @@ This repository is a list. It holds text, one test file, one small counting scri
 
 ## What the list does and does not promise
 
-- Every link goes to a project's own GitHub repository. A test fails if a link points anywhere else.
+- Every entry links to a project's own GitHub repository, over https. The one link that is not to GitHub is the link to the maintainer's site, seankhenry.com, under "Who keeps this list". A test fails if a link points anywhere else, or if a line in a list section holds a link that is not a well-formed entry.
 - There are no referral links, tracking parameters, images or scripts. A test fails if one is added.
 - **A listing is not a security review.** Nobody here has audited the listed projects. Read a project's code, license and security policy before you run it, and before you give it access to customer data.
 - The starter stacks in the README are examples of how listed projects fit together. They are not recommendations, and nobody here has tested those projects together.
