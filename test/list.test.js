@@ -9,7 +9,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-const lines = readme.split('\n');
+const lines = readme.split(/\r?\n/);
 
 const OPEN = ['MIT', 'Apache-2.0', 'BSD', 'GPL-3.0', 'AGPL-3.0'];
 const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
@@ -17,20 +17,33 @@ const SA_SECTION = 'Source available, not open source';
 const NOT_LISTS = ['How to read this list', 'Starter stacks', 'At a glance', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
 const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\) - (.+\.) `([^`]+)`$/;
 
-function sections() {
+// "linked" holds every line with a Markdown link in it, bullet or not, so a
+// line that is almost an entry cannot slip past the checks.
+function sections(src) {
   const out = [];
   let cur = null;
-  for (const line of lines) {
+  for (const line of src) {
     const h = /^## (.+)$/.exec(line);
-    if (h) { cur = { name: h[1], entries: [], bullets: [] }; out.push(cur); continue; }
-    if (cur && line.startsWith('- ')) cur.bullets.push(line);
+    if (h) { cur = { name: h[1], entries: [], bullets: [], linked: [] }; out.push(cur); continue; }
+    if (!cur) continue;
+    if (line.startsWith('- ')) cur.bullets.push(line);
+    if (line.includes('](')) cur.linked.push(line);
+  }
+  return out;
+}
+// Lines in list sections that hold a link but are not a well-formed entry.
+function strayLinks(src) {
+  const out = [];
+  for (const s of sections(src)) {
+    if (NOT_LISTS.includes(s.name)) continue;
+    for (const l of s.linked) if (!ENTRY.test(l)) out.push(l);
   }
   return out;
 }
 function slug(name) {
   return name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replace(/ /g, '-');
 }
-const all = sections();
+const all = sections(lines);
 const stats = require('../scripts/stats.js');
 const lists = all.filter((s) => !NOT_LISTS.includes(s.name));
 // The entries are read here, when the file loads, so every test below can run
@@ -64,6 +77,39 @@ test('every entry follows the format', () => {
       assert.ok(!/\.\.$/.test(m[3]), `one full stop: ${m[1]}`);
     }
   }
+});
+
+// A made-up list for the checks below: one good entry, then the lines given.
+function sample(extra) {
+  return ['# T', '', '## Contents', '', '- [CRM](#crm)', '', '## CRM', '', 'About [nothing].',
+    '- [Good](https://github.com/o/good) - A fine tool. `MIT`'].concat(extra, ['', '## License', '', 'MIT. See [LICENSE](LICENSE).']);
+}
+const NEAR_MISSES = [
+  '* [Star](https://github.com/o/star) - A star bullet. `MIT`',
+  '  - [Indented](https://github.com/o/indented) - An indented bullet. `MIT`',
+  '-[NoSpace](https://github.com/o/nospace) - No space after the dash. `MIT`',
+  '+ [Plus](https://github.com/o/plus) - A plus bullet. `MIT`',
+  '1. [Numbered](https://github.com/o/numbered) - A numbered line. `MIT`',
+  'See [Loose](https://github.com/o/loose) for more.',
+  '- [Elsewhere](https://example.com/o/elsewhere) - Not a repository link. `MIT`',
+  '- [NoLicense](https://github.com/o/nolicense) - No license label.',
+];
+
+test('no line in a list section holds a link outside the entry format', () => {
+  assert.deepStrictEqual(strayLinks(lines), []);
+  assert.deepStrictEqual(stats.compute(readme).malformed, []);
+  // Every near miss is caught, by this file and by the stats script.
+  assert.deepStrictEqual(strayLinks(sample([])), []);
+  assert.deepStrictEqual(stats.compute(sample([]).join('\n')).malformed, []);
+  for (const bad of NEAR_MISSES) {
+    assert.deepStrictEqual(strayLinks(sample([bad])), [bad], bad);
+    const s = stats.compute(sample([bad]).join('\r\n'));
+    assert.deepStrictEqual(s.malformed, [{ section: 'CRM', line: bad }], bad);
+    assert.strictEqual(s.total, 1, 'a malformed line is not counted');
+  }
+  assert.strictEqual(strayLinks(sample(NEAR_MISSES)).length, NEAR_MISSES.length);
+  // Links in the sections that are not lists are left alone.
+  assert.deepStrictEqual(stats.NOT_LISTS, NOT_LISTS);
 });
 
 test('entries are in alphabetical order inside each section', () => {

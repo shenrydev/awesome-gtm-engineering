@@ -10,16 +10,25 @@ const path = require('node:path');
 
 const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\) - (.+\.) `([^`]+)`$/;
 const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
+// Sections that are not lists of projects. Links in them are not entries.
+const NOT_LISTS = ['How to read this list', 'Starter stacks', 'At a glance', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
 
 function compute(text) {
   const sections = [];
   const byLicense = new Map();
+  // Lines in a list section that hold a link but are not a well-formed entry,
+  // such as a star bullet or an indented one. They are never counted.
+  const malformed = [];
   let cur = null;
   for (const line of text.split(/\r?\n/)) {
     const h = /^## (.+)$/.exec(line);
     if (h) { cur = { name: h[1], count: 0 }; sections.push(cur); continue; }
-    const m = cur && ENTRY.exec(line);
-    if (!m) continue;
+    if (!cur || NOT_LISTS.includes(cur.name)) continue;
+    const m = ENTRY.exec(line);
+    if (!m) {
+      if (line.includes('](')) malformed.push({ section: cur.name, line });
+      continue;
+    }
     cur.count += 1;
     byLicense.set(m[4], (byLicense.get(m[4]) || 0) + 1);
   }
@@ -30,7 +39,7 @@ function compute(text) {
   const sourceAvailable = licenses
     .filter((l) => SOURCE_AVAILABLE.includes(l.name))
     .reduce((n, l) => n + l.count, 0);
-  return { total, openSource: total - sourceAvailable, sourceAvailable, sections: listed, licenses };
+  return { total, openSource: total - sourceAvailable, sourceAvailable, sections: listed, licenses, malformed };
 }
 
 function summary(s) {
@@ -57,10 +66,14 @@ function plain(s) {
     .join('\n');
 }
 
-module.exports = { compute, summary, markdown, plain };
+module.exports = { compute, summary, markdown, plain, NOT_LISTS };
 
 if (require.main === module) {
   const text = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
   const stats = compute(text);
   console.log(process.argv.includes('--markdown') ? markdown(stats) : plain(stats));
+  if (stats.malformed.length > 0) {
+    for (const bad of stats.malformed) console.error(`Not counted, bad entry in "${bad.section}": ${bad.line}`);
+    process.exitCode = 1;
+  }
 }
