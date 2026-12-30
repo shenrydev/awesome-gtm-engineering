@@ -19,6 +19,7 @@ function compute(text) {
   // Lines in a list section that hold a link but are not a well-formed entry,
   // such as a star bullet or an indented one. They are never counted.
   const malformed = [];
+  const entries = [];
   let cur = null;
   for (const line of text.split(/\r?\n/)) {
     const h = /^## (.+)$/.exec(line);
@@ -30,6 +31,7 @@ function compute(text) {
       continue;
     }
     cur.count += 1;
+    entries.push({ name: m[1], url: m[2], description: m[3], license: m[4], section: cur.name });
     byLicense.set(m[4], (byLicense.get(m[4]) || 0) + 1);
   }
   const licenses = Array.from(byLicense, ([name, count]) => ({ name, count }))
@@ -39,7 +41,7 @@ function compute(text) {
   const sourceAvailable = licenses
     .filter((l) => SOURCE_AVAILABLE.includes(l.name))
     .reduce((n, l) => n + l.count, 0);
-  return { total, openSource: total - sourceAvailable, sourceAvailable, sections: listed, licenses, malformed };
+  return { total, openSource: total - sourceAvailable, sourceAvailable, sections: listed, licenses, malformed, entries };
 }
 
 function summary(s) {

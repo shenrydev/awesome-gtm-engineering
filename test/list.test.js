@@ -1,6 +1,6 @@
 'use strict';
 // Checks the list in README.md: format, order, duplicates, licenses, links,
-// the starter stacks and the counts.
+// the starter stacks, the counts and list.json.
 // No network is used. Run with: node --test
 const test = require('node:test');
 const assert = require('node:assert');
@@ -45,6 +45,7 @@ function slug(name) {
 }
 const all = sections(lines);
 const stats = require('../scripts/stats.js');
+const buildJson = require('../scripts/build-json.js');
 const lists = all.filter((s) => !NOT_LISTS.includes(s.name));
 // The entries are read here, when the file loads, so every test below can run
 // alone. A bullet that does not fit the format is left out here and fails the
@@ -286,6 +287,91 @@ test('the stats script reads one file, writes nothing and uses no network', () =
   assert.ok(!/child_process|node:(http|https|net|dns|tls|dgram|vm|worker_threads)/.test(src));
 });
 
+test('list.json holds the same list as the README', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'list.json'), 'utf8');
+  assert.ok(buildJson.upToDate(readme, text), 'list.json is out of date: run "node scripts/build-json.js"');
+  const data = JSON.parse(text);
+  assert.deepStrictEqual(Object.keys(data), ['source', 'totals', 'sections', 'licenses', 'projects']);
+  // It agrees with this file's own reading of the README, entry by entry and in order.
+  const mine = [];
+  for (const s of lists) {
+    for (const e of s.entries) mine.push({ name: e.name, url: e.url, description: e.text, license: e.license, section: s.name });
+  }
+  assert.deepStrictEqual(data.projects, mine);
+  assert.deepStrictEqual(data.totals, {
+    projects: mine.length,
+    sections: lists.length,
+    openSource: mine.filter((e) => OPEN.includes(e.license)).length,
+    sourceAvailable: mine.filter((e) => SOURCE_AVAILABLE.includes(e.license)).length,
+  });
+  assert.strictEqual(data.totals.openSource + data.totals.sourceAvailable, data.totals.projects);
+  assert.deepStrictEqual(data.sections, lists.map((l) => ({ name: l.name, count: l.entries.length })));
+  assert.strictEqual(data.licenses.reduce((n, l) => n + l.count, 0), data.totals.projects);
+  // The summary line in the README gives the same totals.
+  const t = data.totals;
+  assert.ok(lines.includes(`${t.projects} projects in ${t.sections} sections: ${t.openSource} open source, ${t.sourceAvailable} source available.`));
+  // Plain data only: strings and counts, no date, nothing about the machine.
+  for (const e of data.projects) {
+    assert.deepStrictEqual(Object.keys(e), ['name', 'url', 'description', 'license', 'section']);
+    for (const k of Object.keys(e)) assert.strictEqual(typeof e[k], 'string');
+  }
+  assert.ok(text.endsWith('}\n') && !text.endsWith('\n\n'), 'one newline at the end');
+  assert.ok(lines.some((l) => l.includes('`list.json`') && l.includes('node scripts/build-json.js')), 'the README says how to make it again');
+});
+
+test('list.json goes out of date when the README changes, and line endings do not matter', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'list.json'), 'utf8');
+  assert.ok(buildJson.upToDate(readme.replace(/\r?\n/g, '\r\n'), text.replace(/\r?\n/g, '\r\n')));
+  assert.strictEqual(buildJson.build(readme.replace(/\r?\n/g, '\r\n')), buildJson.build(readme));
+  // One changed word, one added entry, one removed entry, one changed license.
+  const entry = lines.find((l) => ENTRY.test(l));
+  assert.ok(!buildJson.upToDate(readme.replace(entry, entry.replace(' - A', ' - The')), text));
+  assert.ok(!buildJson.upToDate(readme.replace(entry, entry + '\n- [Zzz New](https://github.com/o/zzz-new) - A new tool. `MIT`'), text));
+  assert.ok(!buildJson.upToDate(readme.replace(entry + '\n', ''), text));
+  assert.ok(!buildJson.upToDate(readme.replace(entry, entry.replace(/`[^`]+`$/, '`BSD`')), text));
+  // A missing, empty or hand-edited file is out of date too.
+  for (const stale of [null, undefined, '', '{}', text.trimEnd(), text.replace('"projects": ', '"projects":'), text + ' ']) {
+    assert.ok(!buildJson.upToDate(readme, stale));
+  }
+});
+
+test('the JSON builder keeps odd text as text and refuses a README with a bad entry', () => {
+  const odd = 'Says "hi" with a \\ backslash, <script>alert(1)</script>, {{x}}, ${y}, =SUM(A1) and caf\u00e9.';
+  const text = buildJson.build(sample([`- [Odd "one"](https://github.com/o/odd) - ${odd} \`MIT\``]).join('\n'));
+  const data = JSON.parse(text);
+  assert.deepStrictEqual(data.totals, { projects: 2, sections: 1, openSource: 2, sourceAvailable: 0 });
+  assert.deepStrictEqual(data.projects[1], { name: 'Odd "one"', url: 'https://github.com/o/odd', description: odd, license: 'MIT', section: 'CRM' });
+  // A name like a built-in key is only a name.
+  const proto = JSON.parse(buildJson.build(sample(['- [__proto__](https://github.com/o/constructor) - A name that is a key. `toString`']).join('\n')));
+  assert.strictEqual(proto.projects[1].name, '__proto__');
+  assert.deepStrictEqual(proto.licenses, [{ name: 'MIT', count: 1 }, { name: 'toString', count: 1 }]);
+  assert.strictEqual(Object.prototype.count, undefined);
+  // The same input gives the same text every time.
+  assert.strictEqual(buildJson.build(readme), buildJson.build(readme));
+  // A near miss is never dropped in silence.
+  for (const bad of NEAR_MISSES) {
+    assert.throws(() => buildJson.build(sample([bad]).join('\n')), /fix the README first, bad entry in "CRM"/, bad);
+  }
+  // An empty list is still valid data.
+  assert.deepStrictEqual(JSON.parse(buildJson.build('# Nothing\n')).totals, { projects: 0, sections: 0, openSource: 0, sourceAvailable: 0 });
+});
+
+test('the JSON builder reads two files, writes one and uses no network', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'build-json.js'), 'utf8');
+  const required = (src.match(/require\(([^)]*)\)/g) || []).sort();
+  assert.deepStrictEqual(required, ["require('./stats.js')", "require('node:fs')", "require('node:path')"]);
+  assert.ok(!/\bimport\b/.test(src), 'no import');
+  const fsCalls = (src.match(/\bfs\.\w+/g) || []).sort();
+  assert.deepStrictEqual(fsCalls, ['fs.readFileSync', 'fs.readFileSync', 'fs.writeFileSync']);
+  assert.ok(src.includes("const OUT = path.join(__dirname, '..', 'list.json');"), 'one fixed output path');
+  assert.ok(src.includes('fs.writeFileSync(OUT, text)') && src.includes('fs.readFileSync(OUT, \'utf8\')'));
+  assert.ok(/readFileSync\(path\.join\(__dirname, '\.\.', 'README\.md'\), 'utf8'\)/.test(src), 'reads README.md');
+  assert.strictEqual((src.match(/path\.join\(/g) || []).length, 2, 'no other path is built');
+  assert.ok(!/fetch|XMLHttpRequest|WebSocket|eval\(|new Function|process\.env|process\.stdin/.test(src));
+  assert.ok(!/child_process|node:(http|https|net|dns|tls|dgram|vm|worker_threads)/.test(src));
+  assert.ok(!/new Date|Date\.|hostname|node:os|cwd\(/.test(src), 'nothing about the time or the machine goes in');
+});
+
 test('every link is https and points where the list allows', () => {
   const urls = readme.match(/\]\(([^)]+)\)/g).map((u) => u.slice(2, -1));
   for (const u of urls) {
@@ -311,7 +397,7 @@ test('the security page says where links may go, with the one exception named', 
 test('no long dashes, tabs or trailing spaces in any text file', () => {
   const files = ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'package.json',
     '.github/ISSUE_TEMPLATE/suggest_a_tool.md', '.github/ISSUE_TEMPLATE/fix_an_entry.md',
-    '.github/ISSUE_TEMPLATE/config.yml', '.github/workflows/test.yml', 'test/list.test.js', 'scripts/stats.js'];
+    '.github/ISSUE_TEMPLATE/config.yml', '.github/workflows/test.yml', 'test/list.test.js', 'scripts/stats.js', 'scripts/build-json.js', 'list.json'];
   for (const f of files) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.ok(!/[\u2013\u2014]/.test(text), `long dash in ${f}`);

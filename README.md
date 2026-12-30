@@ -100,6 +100,8 @@ A team that keeps its revenue data in a warehouse.
 
 These counts come from `node scripts/stats.js`, which reads this file and nothing else. A check fails if the tables and the list disagree.
 
+The same list is in `list.json` as data: one record per project with its name, link, description, license and section, plus the totals above. It is made from this file with `node scripts/build-json.js`, which uses no network. Run that after you change an entry. A check fails if `list.json` and this file disagree.
+
 ## Contents
 
 - [Starter stacks](#starter-stacks)
