@@ -14,7 +14,7 @@ Every project here has public source code you can read and run yourself. Each en
 - **Not an endorsement.** Being listed means the project fits the list. It is not a review, and no project paid or asked to be here.
 - **The maintainer's own tools are on the list.** They are named under [Who keeps this list](#who-keeps-this-list) and follow the same rules as every other entry.
 
-License checks: 65 entries were last checked on December 27, 2026. The 5 entries added on December 29, 2026 were checked that day, each from the LICENSE file in its repository.
+License checks: 65 entries were last checked on December 27, 2026. The 5 entries added on December 29, 2026 and the 4 entries added on December 30, 2026 were checked on the day they were added, each from the LICENSE file in its repository.
 
 ## Starter stacks
 
@@ -65,7 +65,7 @@ A team that keeps its revenue data in a warehouse.
 
 ## At a glance
 
-70 projects in 17 sections: 65 open source, 5 source available.
+74 projects in 17 sections: 69 open source, 5 source available.
 
 | Section | Projects |
 | --- | ---: |
@@ -83,13 +83,13 @@ A team that keeps its revenue data in a warehouse.
 | Billing and usage | 2 |
 | Experiments and feature flags | 2 |
 | Voice agents | 2 |
-| RevOps calculators and audits | 6 |
+| RevOps calculators and audits | 10 |
 | Agent skills and MCP servers for GTM | 4 |
 | Source available, not open source | 5 |
 
 | License | Projects |
 | --- | ---: |
-| MIT | 31 |
+| MIT | 35 |
 | AGPL-3.0 | 21 |
 | Apache-2.0 | 8 |
 | BSD | 3 |
@@ -251,13 +251,17 @@ Frameworks for building an agent that can answer or place a call.
 
 ## RevOps calculators and audits
 
-Small tools that answer one revenue question from a file or a few numbers.
+Small tools that answer one revenue question from a file, a few numbers or text you paste.
 
-- [GTM Systems Scorecard](https://github.com/shenrydev/GTM-Systems-Scorecard) - Grades your go-to-market systems from 30 questions and ranks the gaps to fix first, in the browser. `MIT`
+- [Account Research Brief](https://github.com/shenrydev/account-research-brief) - Turns pasted notes about one account into a one-page brief with six fixed sections and every signal quoted from your text. `MIT`
+- [CAC Payback and LTV Calculator](https://github.com/shenrydev/cac-payback-ltv-calculator) - Works out customer acquisition cost, payback period and lifetime value, and shows which definition each one uses. `MIT`
+- [Call Transcript to CRM Notes](https://github.com/shenrydev/call-transcript-to-crm-notes) - Turns a pasted sales call transcript into CRM-ready notes, with every next step quoted with who said it and when. `MIT`
+- [GTM Systems Scorecard](https://github.com/shenrydev/GTM-Systems-Scorecard) - Grades your go-to-market systems from your own answers and ranks the gaps to fix first, in the browser. `MIT`
 - [ICP Account Scorer](https://github.com/shenrydev/ICP-account-scorer) - Scores every account in a CSV from 0 to 100 against your ideal customer profile, with a tier and the reasons. `MIT`
 - [Pipeline Coverage Calculator](https://github.com/shenrydev/pipeline-coverage-calculator) - Shows whether open pipeline covers the target, how much more is needed and the last day to create it. `MIT`
 - [Rev Share and Payout Calculator](https://github.com/shenrydev/rev-share-payout-calculator) - Works out partner payouts, tiers, holds and statements from one CSV, in the browser. `MIT`
 - [Reverse Funnel Calculator](https://github.com/shenrydev/reverse-funnel-calculator) - Works back from a revenue target to the deals, meetings and leads needed and the dates they must exist. `MIT`
+- [Sales Capacity Planner](https://github.com/shenrydev/sales-capacity-planner) - Shows how many reps you need, hired by when, to hit a bookings target, with capacity month by month. `MIT`
 - [Speed-to-Lead Calculator](https://github.com/shenrydev/speed-to-lead-calculator) - Measures how fast a team answers new leads and what the delay costs, in the browser. `MIT`
 
 ## Agent skills and MCP servers for GTM
@@ -265,8 +269,8 @@ Small tools that answer one revenue question from a file or a few numbers.
 Give a coding agent or an assistant real GTM jobs to do on your own files.
 
 - [Agent Guardrail Starter](https://github.com/shenrydev/agent-guardrail-starter) - Puts a plan, limits, approval, a receipt and an undo between an agent and changes to CRM records. `MIT`
-- [GTM Agent Skills](https://github.com/shenrydev/gtm-agent-skills) - Twelve skills that teach a coding agent pipeline hygiene, lead routing audits and other RevOps jobs. `MIT`
-- [GTM MCP Server](https://github.com/shenrydev/GTMMCPserver) - A read-only local server with thirteen tools for auditing CRM exports. `MIT`
+- [GTM Agent Skills](https://github.com/shenrydev/gtm-agent-skills) - Skills that teach a coding agent pipeline hygiene, lead routing audits and other RevOps jobs. `MIT`
+- [GTM MCP Server](https://github.com/shenrydev/GTMMCPserver) - A read-only local server with tools for auditing CRM exports. `MIT`
 - [RevOps Plugin for Claude Code](https://github.com/shenrydev/RevOpspluginforClaudeCode) - Skills, an analyst agent and a local server in one install. `MIT`
 
 ## Source available, not open source
@@ -287,7 +291,10 @@ Know a project that belongs here, or see an entry that is out of date? See [CONT
 
 Sean Henry maintains it. These entries above are the maintainer's own tools, all `MIT`, and each links to a repository under github.com/shenrydev:
 
+- Account Research Brief
 - Agent Guardrail Starter
+- CAC Payback and LTV Calculator
+- Call Transcript to CRM Notes
 - CRM Dedupe Auditor
 - Dedupe CLI
 - GTM Agent Skills
@@ -298,6 +305,7 @@ Sean Henry maintains it. These entries above are the maintainer's own tools, all
 - Rev Share and Payout Calculator
 - Reverse Funnel Calculator
 - RevOps Plugin for Claude Code
+- Sales Capacity Planner
 - Speed-to-Lead Calculator
 
 They are held to the same rules as every other entry. A check fails if any of them is on the list and not named here. More about each at [seankhenry.com](https://seankhenry.com/#tools).

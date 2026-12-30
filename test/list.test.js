@@ -217,9 +217,12 @@ test("the maintainer's own tools are all named under who keeps this list", () =>
       if (!/^https:\/\/github\.com\/shenrydev\//i.test(e.url)) continue;
       own.push(e.name);
       assert.strictEqual(e.license, 'MIT', `${e.name} is MIT`);
+      // A count of skills, tools or questions goes stale when the tool grows.
+      assert.ok(!/\b(\d+|[a-z]+(teen|ty)|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve) (skills|tools|questions)\b/i.test(e.text),
+        `${e.name}: no count of skills, tools or questions in the description`);
     }
   }
-  assert.ok(own.length >= 12, 'the entries are read');
+  assert.ok(own.length >= 16, 'the entries are read');
   const who = all.find((s) => s.name === 'Who keeps this list');
   const named = who.bullets.map((b) => b.replace(/\r$/, '').slice(2));
   // Same names, no extras, no repeats, in alphabetical order.
