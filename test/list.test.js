@@ -15,7 +15,7 @@ const OPEN = ['MIT', 'Apache-2.0', 'BSD', 'GPL-3.0', 'AGPL-3.0'];
 const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
 const SA_SECTION = 'Source available, not open source';
 const NOT_LISTS = ['How to read this list', 'Starter stacks', 'At a glance', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
-const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\) - (.+\.) `([^`]+)`$/;
+const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?<![.][Gg][Ii][Tt]))\) - (.+\.) `([^`]+)`$/;
 
 // "linked" holds every line with a Markdown link in it, bullet or not, so a
 // line that is almost an entry cannot slip past the checks.
@@ -120,12 +120,38 @@ test('entries are in alphabetical order inside each section', () => {
   }
 });
 
+// One key per repository: case, a trailing slash and a trailing .git do not
+// make a different project.
+function repoKey(url) {
+  return url.toLowerCase().replace(/\/+$/, '').replace(/\.git$/, '').replace(/\/+$/, '');
+}
+
+test('a link that ends in .git is not an entry, and cannot hide a duplicate', () => {
+  for (const tail of ['.git', '.GIT', '.Git']) {
+    const bad = `- [Twin](https://github.com/o/good${tail}) - The same repository again. \`MIT\``;
+    assert.deepStrictEqual(strayLinks(sample([bad])), [bad], tail);
+    const s = stats.compute(sample([bad]).join('\n'));
+    assert.deepStrictEqual(s.malformed, [{ section: 'CRM', line: bad }], tail);
+    assert.strictEqual(s.total, 1);
+  }
+  // A name that only contains "git" is fine.
+  const fine = '- [Legit](https://github.com/o/legit) - Ends in git with no dot. `MIT`';
+  assert.deepStrictEqual(strayLinks(sample([fine, '- [Other](https://github.com/o/a.github.io) - Has .git inside. `MIT`'])), []);
+  const key = repoKey('https://github.com/o/good');
+  for (const u of ['https://github.com/O/Good', 'https://github.com/o/good/', 'https://github.com/o/good.git',
+    'https://github.com/o/good.GIT/', 'https://github.com/o/good/.git']) {
+    assert.strictEqual(repoKey(u), key, u);
+  }
+  assert.notStrictEqual(repoKey('https://github.com/o/goodgit'), key);
+  for (const s of lists) for (const e of s.entries) assert.ok(!/\.git$/i.test(e.url), e.url);
+});
+
 test('no project is listed twice', () => {
   const seen = new Set();
   const names = new Set();
   for (const s of lists) {
     for (const e of s.entries) {
-      const key = e.url.toLowerCase();
+      const key = repoKey(e.url);
       assert.ok(!seen.has(key), `duplicate link: ${e.url}`);
       seen.add(key);
       assert.ok(!names.has(e.name.toLowerCase()), `duplicate name: ${e.name}`);

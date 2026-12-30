@@ -27,11 +27,12 @@ The line looks like this:
 
 Rules the check enforces:
 
-- The link goes to the project's GitHub repository, over https.
+- The link goes to the project's GitHub repository, over https, and does not end in `.git` or a slash.
+- Every line with a link in a list section is an entry in this format. A star bullet, an indented bullet or a loose link fails the check.
 - The description is one sentence, starts with a capital, ends with a full stop, and is 140 characters or fewer.
 - The license label is one of `MIT`, `Apache-2.0`, `BSD`, `GPL-3.0`, `AGPL-3.0`. In the source available section it is `Elastic-2.0`, `Sustainable Use License` or `FSL-1.1`.
 - Entries are in alphabetical order inside their section.
-- A project appears once.
+- A project appears once. Letter case in the link does not make it a different project.
 - The "At a glance" counts match the list.
 - Every project in a starter stack is on the list, with the same license.
 - Every entry that links to the maintainer's own account is named under "Who keeps this list", and nothing else is named there.
