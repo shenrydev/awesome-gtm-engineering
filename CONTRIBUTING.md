@@ -34,6 +34,7 @@ Rules the check enforces:
 - Entries are in alphabetical order inside their section.
 - A project appears once. Letter case in the link does not make it a different project.
 - The "At a glance" counts match the list.
+- `list.json` matches the list.
 - Every project in a starter stack is on the list, with the same license.
 - Every entry that links to the maintainer's own account is named under "Who keeps this list", and nothing else is named there.
 - No long dashes, images, tracking parameters or referral links.
@@ -57,6 +58,16 @@ node scripts/stats.js --markdown
 ```
 
 Run it without `--markdown` to see the counts as plain text. The script reads `README.md` and nothing else, writes no file and uses no network. The check fails if the table and the list disagree.
+
+## Update list.json
+
+`list.json` holds the same list as data, for anyone who wants to read it with a program. After you change an entry, write it again:
+
+```bash
+node scripts/build-json.js
+```
+
+Do not edit `list.json` by hand. The script reads `README.md`, writes `list.json` and nothing else, and uses no network. It stops if a line in a list section is not a well-formed entry. To see whether the file is current without writing it, run `node scripts/build-json.js --check`. The check fails if `list.json` and the README disagree.
 
 ## Update the license check note
 

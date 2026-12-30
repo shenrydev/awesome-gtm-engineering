@@ -1,12 +1,14 @@
 # Security
 
-This repository is a list. It holds text, one test file, one small counting script and one workflow. It ships no program that touches your data.
+This repository is a list. It holds text, one data file, one test file, two small scripts and one workflow. It ships no program that touches your data.
 
 ## What is in this repository
 
 - `README.md`: the list.
 - `test/list.test.js`: a check on the list's format. It reads files in this folder and nothing else. It never opens a network connection.
 - `scripts/stats.js`: counts the projects per section and per license. It reads `README.md` and nothing else, writes no file and never opens a network connection. A test fails if that changes.
+- `scripts/build-json.js`: writes `list.json` from `README.md`. It reads those two files, writes `list.json` and nothing else, and never opens a network connection. A test fails if that changes.
+- `list.json`: the same list as data. It holds names, links, descriptions, licenses, sections and counts, all taken from `README.md`. A test fails if the two disagree.
 - `.github/workflows/test.yml`: runs that check on every change. The one action it uses is pinned to a commit, and the job has read-only permissions.
 - `package.json`: no dependencies and no install scripts.
 
