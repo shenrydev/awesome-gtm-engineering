@@ -11,6 +11,7 @@ Every project here has public source code you can read and run yourself. Each en
 - **Some projects keep paid features in a separate folder under another license.** The label here is the license of the main code. Read the project's LICENSE file before you build on it.
 - **Source available is not open source.** Those projects sit in [their own section](#source-available-not-open-source), with the reason.
 - **No rankings and no star counts.** Entries are in alphabetical order inside each section.
+- **Looking for a tool for one job?** The [index by job](#index-by-job) lists every project under what it does, and the [tags](#tags) table gives each project's language, how it runs and whether it needs a key from an outside service.
 - **Not an endorsement.** Being listed means the project fits the list. It is not a review, and no project paid or asked to be here.
 - **The maintainer's own tools are on the list.** They are named under [Who keeps this list](#who-keeps-this-list) and follow the same rules as every other entry.
 
@@ -100,7 +101,9 @@ A team that keeps its revenue data in a warehouse.
 
 These counts come from `node scripts/stats.js`, which reads this file and nothing else. A check fails if the tables and the list disagree.
 
-The same list is in `list.json` as data: one record per project with its name, link, description, license and section, plus the totals above. It is made from this file with `node scripts/build-json.js`, which uses no network. Run that after you change an entry. A check fails if `list.json` and this file disagree.
+The same list is in `list.json` as data: one record per project with its name, link, description, license and section, plus the totals above. Each record also has the jobs the project does, its [tags](#tags) and the date its license was last checked, written as `2026-12-27`. Those three come from `meta.json`, which is kept by hand. `list.json` is made from this file and `meta.json` with `node scripts/build-json.js`, which uses no network. Run that after you change an entry. A check fails if `list.json`, `meta.json` and this file disagree, or if any entry has no job, no tags or no real date.
+
+To see which entries are due for another look, run `node scripts/meta.js --stale 30`. It lists every entry whose license was not checked in the last 30 days, oldest first. Any whole number of days works.
 
 ## Contents
 
@@ -123,6 +126,8 @@ The same list is in `list.json` as data: one record per project with its name, l
 - [RevOps calculators and audits](#revops-calculators-and-audits)
 - [Agent skills and MCP servers for GTM](#agent-skills-and-mcp-servers-for-gtm)
 - [Source available, not open source](#source-available-not-open-source)
+- [Index by job](#index-by-job)
+- [Tags](#tags)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -284,6 +289,151 @@ You can read and self-host the code of these projects, but their licenses limit 
 - [NocoDB](https://github.com/nocodb/nocodb) - A spreadsheet-style interface on top of a database. `Sustainable Use License`
 - [RudderStack](https://github.com/rudderlabs/rudder-server) - Collects customer events and routes them to your warehouse and tools. `Elastic-2.0`
 - [Typebot](https://github.com/baptisteArno/typebot.io) - A builder for chat-style forms and lead capture bots. `FSL-1.1`
+
+## Index by job
+
+Every project on the list under the job it does: 47 jobs for 74 projects. A project that does more than one job is in more than one row. Jobs and projects are in alphabetical order, so the order is not a ranking. Each name links to the project's section.
+
+| Job | Projects |
+| --- | --- |
+| Answer chat and email in one inbox | [Chatwoot](#scheduling-forms-and-chat) |
+| Audit a CRM export | [GTM Agent Skills](#agent-skills-and-mcp-servers-for-gtm), [GTM MCP Server](#agent-skills-and-mcp-servers-for-gtm), [RevOps Plugin for Claude Code](#agent-skills-and-mcp-servers-for-gtm) |
+| Bill for usage | [Lago](#billing-and-usage) |
+| Bill subscriptions | [Kill Bill](#billing-and-usage) |
+| Build a custom CRM | [Atomic CRM](#crm) |
+| Build a voice agent | [LiveKit Agents](#voice-agents), [Pipecat](#voice-agents) |
+| Build dashboards | [Apache Superset](#dashboards-and-reporting), [Lightdash](#dashboards-and-reporting), [Metabase](#dashboards-and-reporting), [Redash](#dashboards-and-reporting) |
+| Build internal tools | [Windmill](#workflow-automation) |
+| Capture leads with a chat bot | [Typebot](#source-available-not-open-source) (source available) |
+| Check pipeline against a target | [Pipeline Coverage Calculator](#revops-calculators-and-audits) |
+| Clean messy tables | [OpenRefine](#data-quality-and-deduplication) |
+| Collect survey and form answers | [Formbricks](#scheduling-forms-and-chat), [HeyForm](#scheduling-forms-and-chat), [PostHog](#web-and-product-analytics), [Typebot](#source-available-not-open-source) (source available) |
+| Connect business apps | [Activepieces](#workflow-automation), [n8n](#source-available-not-open-source) (source available) |
+| Define metrics in one place | [Cube](#dashboards-and-reporting) |
+| Find duplicate records | [CRM Dedupe Auditor](#data-quality-and-deduplication), [dedupe](#data-quality-and-deduplication), [Dedupe CLI](#data-quality-and-deduplication), [Splink](#data-quality-and-deduplication), [Zingg](#data-quality-and-deduplication) |
+| Get a document signed | [Documenso](#documents-and-e-signature), [DocuSeal](#documents-and-e-signature) |
+| Give an agent RevOps jobs to do | [GTM Agent Skills](#agent-skills-and-mcp-servers-for-gtm), [GTM MCP Server](#agent-skills-and-mcp-servers-for-gtm), [RevOps Plugin for Claude Code](#agent-skills-and-mcp-servers-for-gtm) |
+| Grade go-to-market systems | [GTM Systems Scorecard](#revops-calculators-and-audits) |
+| Keep contacts and deals | [Atomic CRM](#crm), [EspoCRM](#crm), [Frappe CRM](#crm), [Krayin](#crm), [SuiteCRM](#crm), [Twenty](#crm) |
+| Let people book a meeting | [Cal.com](#scheduling-forms-and-chat) |
+| Load data from business apps into a warehouse | [Airbyte](#source-available-not-open-source) (source available), [dlt](#data-pipelines-and-modeling), [Meltano](#data-pipelines-and-modeling) |
+| Match records across systems | [dedupe](#data-quality-and-deduplication), [Splink](#data-quality-and-deduplication), [Zingg](#data-quality-and-deduplication) |
+| Measure how fast leads get an answer | [Speed-to-Lead Calculator](#revops-calculators-and-audits) |
+| Model data with SQL | [dbt Core](#data-pipelines-and-modeling) |
+| Plan sales hiring against a target | [Sales Capacity Planner](#revops-calculators-and-audits) |
+| Plan the leads and deals a target needs | [Reverse Funnel Calculator](#revops-calculators-and-audits) |
+| Publish reports as a website | [Evidence](#dashboards-and-reporting) |
+| Put limits on an agent that changes records | [Agent Guardrail Starter](#agent-skills-and-mcp-servers-for-gtm) |
+| Run automated message journeys | [Dittofeed](#email-and-marketing-automation), [Mautic](#email-and-marketing-automation) |
+| Run jobs on a schedule or a trigger | [Huginn](#workflow-automation), [Kestra](#workflow-automation), [Windmill](#workflow-automation) |
+| Schedule social media posts | [Postiz](#social-media) |
+| Score leads and accounts | [ICP Account Scorer](#revops-calculators-and-audits), [Mautic](#email-and-marketing-automation) |
+| See where website visitors come from | [Matomo](#web-and-product-analytics), [OpenPanel](#web-and-product-analytics), [Plausible Analytics](#web-and-product-analytics), [Umami](#web-and-product-analytics) |
+| Send a newsletter | [Keila](#email-and-marketing-automation), [listmonk](#email-and-marketing-automation), [Plunk](#email-and-marketing-automation) |
+| Send product events to a warehouse | [Jitsu](#data-pipelines-and-modeling), [RudderStack](#source-available-not-open-source) (source available) |
+| Send transactional email | [Plunk](#email-and-marketing-automation) |
+| Share a document and see who viewed it | [Papermark](#documents-and-e-signature) |
+| Shorten and count campaign links | [Dub](#links-and-campaign-tracking), [Kutt](#links-and-campaign-tracking), [Shlink](#links-and-campaign-tracking), [YOURLS](#links-and-campaign-tracking) |
+| Test a change on part of the traffic | [GrowthBook](#experiments-and-feature-flags) |
+| Test data before it reaches a report | [Great Expectations](#data-quality-and-deduplication) |
+| Track what users do in a product | [OpenPanel](#web-and-product-analytics), [PostHog](#web-and-product-analytics) |
+| Turn a call transcript into CRM notes | [Call Transcript to CRM Notes](#revops-calculators-and-audits) |
+| Turn features on for some users | [GrowthBook](#experiments-and-feature-flags), [Unleash](#experiments-and-feature-flags) |
+| Use a database like a spreadsheet | [NocoDB](#source-available-not-open-source) (source available) |
+| Work out acquisition cost and payback | [CAC Payback and LTV Calculator](#revops-calculators-and-audits) |
+| Work out partner payouts | [Rev Share and Payout Calculator](#revops-calculators-and-audits) |
+| Write an account brief from notes | [Account Research Brief](#revops-calculators-and-audits) |
+
+This table is made from `meta.json` with `node scripts/meta.js --write`. A check fails if an entry has no job or if this table is out of date.
+
+## Tags
+
+Three facts about each project, in alphabetical order.
+
+- **Language**: the languages that hold most of the source files in the repository, from a count of file types. A second or third language is named when it has at least a quarter as many files as the first.
+- **Runs as**: how you run it. One of self-run server, CLI, library, browser, desktop app or agent add-on (skills, a plugin or an MCP server you add to an agent).
+- **Outside API key**: "yes" when the project's own setup guide asks for an account or a key at an outside service before its main job works, "no" when it does not. A database, a mail server or a key the project makes for itself does not count.
+
+The tags are entered by hand from each project's own repository and documents. A tag reads "unknown" where those did not settle it. A tag is a fact to check, not a review, and it can go out of date: if one is wrong, open an issue with the "Fix an entry" form.
+
+| Project | Language | Runs as | Outside API key |
+| --- | --- | --- | --- |
+| [Account Research Brief](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Activepieces](#workflow-automation) | TypeScript | self-run server | no |
+| [Agent Guardrail Starter](#agent-skills-and-mcp-servers-for-gtm) | JavaScript | CLI | no |
+| [Airbyte](#source-available-not-open-source) (source available) | Python, Kotlin | self-run server | no |
+| [Apache Superset](#dashboards-and-reporting) | TypeScript, Python | self-run server | no |
+| [Atomic CRM](#crm) | TypeScript | self-run server | no |
+| [CAC Payback and LTV Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Cal.com](#scheduling-forms-and-chat) | TypeScript | self-run server | no |
+| [Call Transcript to CRM Notes](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Chatwoot](#scheduling-forms-and-chat) | Ruby, Vue, JavaScript | self-run server | no |
+| [CRM Dedupe Auditor](#data-quality-and-deduplication) | JavaScript | browser | no |
+| [Cube](#dashboards-and-reporting) | Rust, TypeScript | self-run server | no |
+| [dbt Core](#data-pipelines-and-modeling) | Rust, TypeScript | CLI | no |
+| [dedupe](#data-quality-and-deduplication) | Python | library | no |
+| [Dedupe CLI](#data-quality-and-deduplication) | JavaScript | CLI | no |
+| [Dittofeed](#email-and-marketing-automation) | TypeScript | self-run server | unknown |
+| [dlt](#data-pipelines-and-modeling) | Python | library | no |
+| [Documenso](#documents-and-e-signature) | TypeScript | self-run server | no |
+| [DocuSeal](#documents-and-e-signature) | Ruby | self-run server | no |
+| [Dub](#links-and-campaign-tracking) | TypeScript | self-run server | yes |
+| [EspoCRM](#crm) | PHP, JavaScript | self-run server | no |
+| [Evidence](#dashboards-and-reporting) | TypeScript, Svelte | CLI | no |
+| [Formbricks](#scheduling-forms-and-chat) | TypeScript | self-run server | no |
+| [Frappe CRM](#crm) | JavaScript, Python, Vue | self-run server | no |
+| [Great Expectations](#data-quality-and-deduplication) | Python | library | no |
+| [GrowthBook](#experiments-and-feature-flags) | TypeScript | self-run server | no |
+| [GTM Agent Skills](#agent-skills-and-mcp-servers-for-gtm) | JavaScript | agent add-on | no |
+| [GTM MCP Server](#agent-skills-and-mcp-servers-for-gtm) | JavaScript | agent add-on | no |
+| [GTM Systems Scorecard](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [HeyForm](#scheduling-forms-and-chat) | TypeScript | self-run server | no |
+| [Huginn](#workflow-automation) | Ruby | self-run server | no |
+| [ICP Account Scorer](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Jitsu](#data-pipelines-and-modeling) | TypeScript, Go | self-run server | no |
+| [Keila](#email-and-marketing-automation) | Elixir | self-run server | no |
+| [Kestra](#workflow-automation) | Java, TypeScript | self-run server | no |
+| [Kill Bill](#billing-and-usage) | Java | self-run server | no |
+| [Krayin](#crm) | PHP | self-run server | no |
+| [Kutt](#links-and-campaign-tracking) | JavaScript | self-run server | no |
+| [Lago](#billing-and-usage) | unknown | self-run server | no |
+| [Lightdash](#dashboards-and-reporting) | TypeScript | self-run server | no |
+| [listmonk](#email-and-marketing-automation) | Go, TypeScript, JavaScript | self-run server | no |
+| [LiveKit Agents](#voice-agents) | Python | library | unknown |
+| [Matomo](#web-and-product-analytics) | PHP | self-run server | no |
+| [Mautic](#email-and-marketing-automation) | PHP | self-run server | no |
+| [Meltano](#data-pipelines-and-modeling) | Python, JavaScript | CLI | no |
+| [Metabase](#dashboards-and-reporting) | TypeScript, Clojure | self-run server | no |
+| [n8n](#source-available-not-open-source) (source available) | TypeScript | self-run server | no |
+| [NocoDB](#source-available-not-open-source) (source available) | TypeScript, Vue | self-run server | no |
+| [OpenPanel](#web-and-product-analytics) | TypeScript | self-run server | unknown |
+| [OpenRefine](#data-quality-and-deduplication) | Java | desktop app | no |
+| [Papermark](#documents-and-e-signature) | TypeScript | self-run server | yes |
+| [Pipecat](#voice-agents) | Python | library | unknown |
+| [Pipeline Coverage Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Plausible Analytics](#web-and-product-analytics) | Elixir | self-run server | no |
+| [Plunk](#email-and-marketing-automation) | TypeScript | self-run server | yes |
+| [PostHog](#web-and-product-analytics) | Python, TypeScript | self-run server | no |
+| [Postiz](#social-media) | TypeScript | self-run server | yes |
+| [Redash](#dashboards-and-reporting) | JavaScript, TypeScript, Python | self-run server | no |
+| [Rev Share and Payout Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Reverse Funnel Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [RevOps Plugin for Claude Code](#agent-skills-and-mcp-servers-for-gtm) | JavaScript | agent add-on | no |
+| [RudderStack](#source-available-not-open-source) (source available) | Go | self-run server | no |
+| [Sales Capacity Planner](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Shlink](#links-and-campaign-tracking) | PHP | self-run server | no |
+| [Speed-to-Lead Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Splink](#data-quality-and-deduplication) | Python | library | no |
+| [SuiteCRM](#crm) | PHP | self-run server | no |
+| [Twenty](#crm) | TypeScript | self-run server | no |
+| [Typebot](#source-available-not-open-source) (source available) | TypeScript | self-run server | no |
+| [Umami](#web-and-product-analytics) | TypeScript | self-run server | no |
+| [Unleash](#experiments-and-feature-flags) | TypeScript | self-run server | no |
+| [Windmill](#workflow-automation) | Svelte, TypeScript, Rust | self-run server | no |
+| [YOURLS](#links-and-campaign-tracking) | PHP | self-run server | no |
+| [Zingg](#data-quality-and-deduplication) | Java | CLI | no |
+
+This table is made from `meta.json` with `node scripts/meta.js --write`. A check fails if it is out of date.
 
 ## Contributing
 

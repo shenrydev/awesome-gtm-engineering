@@ -11,7 +11,7 @@ const path = require('node:path');
 const ENTRY = /^- \[([^\]]+)\]\((https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?<![.][Gg][Ii][Tt]))\) - (.+\.) `([^`]+)`$/;
 const SOURCE_AVAILABLE = ['Elastic-2.0', 'Sustainable Use License', 'FSL-1.1'];
 // Sections that are not lists of projects. Links in them are not entries.
-const NOT_LISTS = ['How to read this list', 'Starter stacks', 'At a glance', 'Contents', 'Contributing', 'Who keeps this list', 'License'];
+const NOT_LISTS = ['How to read this list', 'Starter stacks', 'At a glance', 'Contents', 'Index by job', 'Tags', 'Contributing', 'Who keeps this list', 'License'];
 
 function compute(text) {
   const sections = [];
@@ -68,7 +68,7 @@ function plain(s) {
     .join('\n');
 }
 
-module.exports = { compute, summary, markdown, plain, NOT_LISTS };
+module.exports = { compute, summary, markdown, plain, NOT_LISTS, SOURCE_AVAILABLE };
 
 if (require.main === module) {
   const text = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');

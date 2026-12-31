@@ -116,518 +116,1693 @@
       "url": "https://github.com/marmelab/atomic-crm",
       "description": "A small CRM kit for developers who want to build their own on top of it.",
       "license": "MIT",
-      "section": "CRM"
+      "section": "CRM",
+      "jobs": [
+        "Build a custom CRM",
+        "Keep contacts and deals"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "EspoCRM",
       "url": "https://github.com/espocrm/espocrm",
       "description": "A self-hosted CRM with leads, opportunities, email and workflow rules.",
       "license": "AGPL-3.0",
-      "section": "CRM"
+      "section": "CRM",
+      "jobs": [
+        "Keep contacts and deals"
+      ],
+      "tags": {
+        "languages": [
+          "PHP",
+          "JavaScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Frappe CRM",
       "url": "https://github.com/frappe/crm",
       "description": "A sales CRM with a pipeline view, built on the Frappe framework.",
       "license": "AGPL-3.0",
-      "section": "CRM"
+      "section": "CRM",
+      "jobs": [
+        "Keep contacts and deals"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript",
+          "Python",
+          "Vue"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Krayin",
       "url": "https://github.com/krayin/laravel-crm",
       "description": "A CRM for small teams, built on Laravel.",
       "license": "MIT",
-      "section": "CRM"
+      "section": "CRM",
+      "jobs": [
+        "Keep contacts and deals"
+      ],
+      "tags": {
+        "languages": [
+          "PHP"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "SuiteCRM",
       "url": "https://github.com/salesagility/SuiteCRM",
       "description": "A long-running, full-featured CRM for sales, marketing and service.",
       "license": "AGPL-3.0",
-      "section": "CRM"
+      "section": "CRM",
+      "jobs": [
+        "Keep contacts and deals"
+      ],
+      "tags": {
+        "languages": [
+          "PHP"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Twenty",
       "url": "https://github.com/twentyhq/twenty",
       "description": "A modern CRM with custom objects and an API.",
       "license": "AGPL-3.0",
-      "section": "CRM"
+      "section": "CRM",
+      "jobs": [
+        "Keep contacts and deals"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "CRM Dedupe Auditor",
       "url": "https://github.com/shenrydev/crm-dedupe-auditor",
       "description": "Finds duplicate records in a CRM export in the browser and says why each group matched.",
       "license": "MIT",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Find duplicate records"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "dedupe",
       "url": "https://github.com/dedupeio/dedupe",
       "description": "A Python library that learns to match records from examples you label.",
       "license": "MIT",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Find duplicate records",
+        "Match records across systems"
+      ],
+      "tags": {
+        "languages": [
+          "Python"
+        ],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Dedupe CLI",
       "url": "https://github.com/shenrydev/Dedupe-CLI",
       "description": "Finds duplicate accounts, contacts and leads in a CSV or .xlsx file from the terminal.",
       "license": "MIT",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Find duplicate records"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Great Expectations",
       "url": "https://github.com/great-expectations/great_expectations",
       "description": "Write tests for your data and get a report when a rule breaks.",
       "license": "Apache-2.0",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Test data before it reaches a report"
+      ],
+      "tags": {
+        "languages": [
+          "Python"
+        ],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "OpenRefine",
       "url": "https://github.com/OpenRefine/OpenRefine",
       "description": "A desktop tool for cleaning messy tables and grouping near-identical values.",
       "license": "BSD",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Clean messy tables"
+      ],
+      "tags": {
+        "languages": [
+          "Java"
+        ],
+        "install": "desktop app",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Splink",
       "url": "https://github.com/moj-analytical-services/splink",
       "description": "Probabilistic record linkage that scales to millions of rows.",
       "license": "MIT",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Find duplicate records",
+        "Match records across systems"
+      ],
+      "tags": {
+        "languages": [
+          "Python"
+        ],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Zingg",
       "url": "https://github.com/zinggAI/zingg",
       "description": "Entity resolution for large tables, built to run on Spark.",
       "license": "AGPL-3.0",
-      "section": "Data quality and deduplication"
+      "section": "Data quality and deduplication",
+      "jobs": [
+        "Find duplicate records",
+        "Match records across systems"
+      ],
+      "tags": {
+        "languages": [
+          "Java"
+        ],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Dittofeed",
       "url": "https://github.com/dittofeed/dittofeed",
       "description": "Customer messaging journeys across email and other channels.",
       "license": "MIT",
-      "section": "Email and marketing automation"
+      "section": "Email and marketing automation",
+      "jobs": [
+        "Run automated message journeys"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Keila",
       "url": "https://github.com/pentacent/keila",
       "description": "A newsletter tool with signup forms and campaign statistics.",
       "license": "AGPL-3.0",
-      "section": "Email and marketing automation"
+      "section": "Email and marketing automation",
+      "jobs": [
+        "Send a newsletter"
+      ],
+      "tags": {
+        "languages": [
+          "Elixir"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "listmonk",
       "url": "https://github.com/knadh/listmonk",
       "description": "A fast newsletter and mailing list manager that ships as a single program.",
       "license": "AGPL-3.0",
-      "section": "Email and marketing automation"
+      "section": "Email and marketing automation",
+      "jobs": [
+        "Send a newsletter"
+      ],
+      "tags": {
+        "languages": [
+          "Go",
+          "TypeScript",
+          "JavaScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Mautic",
       "url": "https://github.com/mautic/mautic",
       "description": "Marketing automation with campaigns, forms, landing pages and lead scoring.",
       "license": "GPL-3.0",
-      "section": "Email and marketing automation"
+      "section": "Email and marketing automation",
+      "jobs": [
+        "Run automated message journeys",
+        "Score leads and accounts"
+      ],
+      "tags": {
+        "languages": [
+          "PHP"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Plunk",
       "url": "https://github.com/useplunk/plunk",
       "description": "Transactional and marketing email in one tool.",
       "license": "AGPL-3.0",
-      "section": "Email and marketing automation"
+      "section": "Email and marketing automation",
+      "jobs": [
+        "Send a newsletter",
+        "Send transactional email"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Matomo",
       "url": "https://github.com/matomo-org/matomo",
       "description": "Web analytics you host yourself, with goals and campaign reports.",
       "license": "GPL-3.0",
-      "section": "Web and product analytics"
+      "section": "Web and product analytics",
+      "jobs": [
+        "See where website visitors come from"
+      ],
+      "tags": {
+        "languages": [
+          "PHP"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "OpenPanel",
       "url": "https://github.com/openpanel-dev/openpanel",
       "description": "Web and product analytics with events and funnels.",
       "license": "AGPL-3.0",
-      "section": "Web and product analytics"
+      "section": "Web and product analytics",
+      "jobs": [
+        "See where website visitors come from",
+        "Track what users do in a product"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Plausible Analytics",
       "url": "https://github.com/plausible/analytics",
       "description": "Lightweight web analytics that works without cookies.",
       "license": "AGPL-3.0",
-      "section": "Web and product analytics"
+      "section": "Web and product analytics",
+      "jobs": [
+        "See where website visitors come from"
+      ],
+      "tags": {
+        "languages": [
+          "Elixir"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "PostHog",
       "url": "https://github.com/PostHog/posthog",
       "description": "Product analytics, session replay and surveys in one platform.",
       "license": "MIT",
-      "section": "Web and product analytics"
+      "section": "Web and product analytics",
+      "jobs": [
+        "Collect survey and form answers",
+        "Track what users do in a product"
+      ],
+      "tags": {
+        "languages": [
+          "Python",
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Umami",
       "url": "https://github.com/umami-software/umami",
       "description": "Simple, privacy-focused web analytics.",
       "license": "MIT",
-      "section": "Web and product analytics"
+      "section": "Web and product analytics",
+      "jobs": [
+        "See where website visitors come from"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Apache Superset",
       "url": "https://github.com/apache/superset",
       "description": "Dashboards and data exploration for large teams.",
       "license": "Apache-2.0",
-      "section": "Dashboards and reporting"
+      "section": "Dashboards and reporting",
+      "jobs": [
+        "Build dashboards"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Cube",
       "url": "https://github.com/cube-js/cube",
       "description": "A layer that defines metrics once and serves them to every dashboard.",
       "license": "Apache-2.0",
-      "section": "Dashboards and reporting"
+      "section": "Dashboards and reporting",
+      "jobs": [
+        "Define metrics in one place"
+      ],
+      "tags": {
+        "languages": [
+          "Rust",
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Evidence",
       "url": "https://github.com/evidence-dev/evidence",
       "description": "Reports written as SQL and Markdown, published as a website.",
       "license": "MIT",
-      "section": "Dashboards and reporting"
+      "section": "Dashboards and reporting",
+      "jobs": [
+        "Publish reports as a website"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript",
+          "Svelte"
+        ],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Lightdash",
       "url": "https://github.com/lightdash/lightdash",
       "description": "Dashboards built on top of a dbt project.",
       "license": "MIT",
-      "section": "Dashboards and reporting"
+      "section": "Dashboards and reporting",
+      "jobs": [
+        "Build dashboards"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Metabase",
       "url": "https://github.com/metabase/metabase",
       "description": "Dashboards and questions that people can build without writing SQL.",
       "license": "AGPL-3.0",
-      "section": "Dashboards and reporting"
+      "section": "Dashboards and reporting",
+      "jobs": [
+        "Build dashboards"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript",
+          "Clojure"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Redash",
       "url": "https://github.com/getredash/redash",
       "description": "Write a query, chart it and share the dashboard.",
       "license": "BSD",
-      "section": "Dashboards and reporting"
+      "section": "Dashboards and reporting",
+      "jobs": [
+        "Build dashboards"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript",
+          "TypeScript",
+          "Python"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "dbt Core",
       "url": "https://github.com/dbt-labs/dbt-core",
       "description": "Build and test data models with SQL kept in version control.",
       "license": "Apache-2.0",
-      "section": "Data pipelines and modeling"
+      "section": "Data pipelines and modeling",
+      "jobs": [
+        "Model data with SQL"
+      ],
+      "tags": {
+        "languages": [
+          "Rust",
+          "TypeScript"
+        ],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "dlt",
       "url": "https://github.com/dlt-hub/dlt",
       "description": "A Python library for loading data from APIs into a warehouse.",
       "license": "Apache-2.0",
-      "section": "Data pipelines and modeling"
+      "section": "Data pipelines and modeling",
+      "jobs": [
+        "Load data from business apps into a warehouse"
+      ],
+      "tags": {
+        "languages": [
+          "Python"
+        ],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Jitsu",
       "url": "https://github.com/jitsucom/jitsu",
       "description": "Collects events from your site and app and sends them to your warehouse.",
       "license": "MIT",
-      "section": "Data pipelines and modeling"
+      "section": "Data pipelines and modeling",
+      "jobs": [
+        "Send product events to a warehouse"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript",
+          "Go"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Meltano",
       "url": "https://github.com/meltano/meltano",
       "description": "Run extract and load pipelines from the command line.",
       "license": "MIT",
-      "section": "Data pipelines and modeling"
+      "section": "Data pipelines and modeling",
+      "jobs": [
+        "Load data from business apps into a warehouse"
+      ],
+      "tags": {
+        "languages": [
+          "Python",
+          "JavaScript"
+        ],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Activepieces",
       "url": "https://github.com/activepieces/activepieces",
       "description": "A visual builder for automations across business apps.",
       "license": "MIT",
-      "section": "Workflow automation"
+      "section": "Workflow automation",
+      "jobs": [
+        "Connect business apps"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Huginn",
       "url": "https://github.com/huginn/huginn",
       "description": "Agents that watch for events and act on them, on your own server.",
       "license": "MIT",
-      "section": "Workflow automation"
+      "section": "Workflow automation",
+      "jobs": [
+        "Run jobs on a schedule or a trigger"
+      ],
+      "tags": {
+        "languages": [
+          "Ruby"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Kestra",
       "url": "https://github.com/kestra-io/kestra",
       "description": "Scheduled and event-driven workflows defined in YAML.",
       "license": "Apache-2.0",
-      "section": "Workflow automation"
+      "section": "Workflow automation",
+      "jobs": [
+        "Run jobs on a schedule or a trigger"
+      ],
+      "tags": {
+        "languages": [
+          "Java",
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Windmill",
       "url": "https://github.com/windmill-labs/windmill",
       "description": "Turn scripts into workflows, schedules and internal tools.",
       "license": "AGPL-3.0",
-      "section": "Workflow automation"
+      "section": "Workflow automation",
+      "jobs": [
+        "Build internal tools",
+        "Run jobs on a schedule or a trigger"
+      ],
+      "tags": {
+        "languages": [
+          "Svelte",
+          "TypeScript",
+          "Rust"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Cal.com",
       "url": "https://github.com/calcom/cal.com",
       "description": "Meeting scheduling with booking pages and round-robin routing.",
       "license": "MIT",
-      "section": "Scheduling, forms and chat"
+      "section": "Scheduling, forms and chat",
+      "jobs": [
+        "Let people book a meeting"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Chatwoot",
       "url": "https://github.com/chatwoot/chatwoot",
       "description": "A shared inbox for live chat, email and social messages.",
       "license": "MIT",
-      "section": "Scheduling, forms and chat"
+      "section": "Scheduling, forms and chat",
+      "jobs": [
+        "Answer chat and email in one inbox"
+      ],
+      "tags": {
+        "languages": [
+          "Ruby",
+          "Vue",
+          "JavaScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Formbricks",
       "url": "https://github.com/formbricks/formbricks",
       "description": "Surveys and feedback forms for websites, apps and email.",
       "license": "AGPL-3.0",
-      "section": "Scheduling, forms and chat"
+      "section": "Scheduling, forms and chat",
+      "jobs": [
+        "Collect survey and form answers"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "HeyForm",
       "url": "https://github.com/heyform/heyform",
       "description": "A builder for conversational forms.",
       "license": "AGPL-3.0",
-      "section": "Scheduling, forms and chat"
+      "section": "Scheduling, forms and chat",
+      "jobs": [
+        "Collect survey and form answers"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Dub",
       "url": "https://github.com/dubinc/dub",
       "description": "Short links with click analytics and conversion tracking.",
       "license": "AGPL-3.0",
-      "section": "Links and campaign tracking"
+      "section": "Links and campaign tracking",
+      "jobs": [
+        "Shorten and count campaign links"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Kutt",
       "url": "https://github.com/thedevs-network/kutt",
       "description": "A link shortener with custom domains and statistics.",
       "license": "MIT",
-      "section": "Links and campaign tracking"
+      "section": "Links and campaign tracking",
+      "jobs": [
+        "Shorten and count campaign links"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Shlink",
       "url": "https://github.com/shlinkio/shlink",
       "description": "A self-hosted link shortener with an API and a command line.",
       "license": "MIT",
-      "section": "Links and campaign tracking"
+      "section": "Links and campaign tracking",
+      "jobs": [
+        "Shorten and count campaign links"
+      ],
+      "tags": {
+        "languages": [
+          "PHP"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "YOURLS",
       "url": "https://github.com/YOURLS/YOURLS",
       "description": "A long-running link shortener you host yourself.",
       "license": "MIT",
-      "section": "Links and campaign tracking"
+      "section": "Links and campaign tracking",
+      "jobs": [
+        "Shorten and count campaign links"
+      ],
+      "tags": {
+        "languages": [
+          "PHP"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Postiz",
       "url": "https://github.com/gitroomhq/postiz-app",
       "description": "Schedule posts across social networks from one place.",
       "license": "AGPL-3.0",
-      "section": "Social media"
+      "section": "Social media",
+      "jobs": [
+        "Schedule social media posts"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Documenso",
       "url": "https://github.com/documenso/documenso",
       "description": "Document signing you can host yourself.",
       "license": "AGPL-3.0",
-      "section": "Documents and e-signature"
+      "section": "Documents and e-signature",
+      "jobs": [
+        "Get a document signed"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "DocuSeal",
       "url": "https://github.com/docusealco/docuseal",
       "description": "Build fillable forms from PDFs and collect signatures.",
       "license": "AGPL-3.0",
-      "section": "Documents and e-signature"
+      "section": "Documents and e-signature",
+      "jobs": [
+        "Get a document signed"
+      ],
+      "tags": {
+        "languages": [
+          "Ruby"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Papermark",
       "url": "https://github.com/mfts/papermark",
       "description": "Share documents by link and see who viewed each page.",
       "license": "AGPL-3.0",
-      "section": "Documents and e-signature"
+      "section": "Documents and e-signature",
+      "jobs": [
+        "Share a document and see who viewed it"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Kill Bill",
       "url": "https://github.com/killbill/killbill",
       "description": "Subscription billing and payments for complex plans.",
       "license": "Apache-2.0",
-      "section": "Billing and usage"
+      "section": "Billing and usage",
+      "jobs": [
+        "Bill subscriptions"
+      ],
+      "tags": {
+        "languages": [
+          "Java"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Lago",
       "url": "https://github.com/getlago/lago",
       "description": "Usage-based billing and metering.",
       "license": "AGPL-3.0",
-      "section": "Billing and usage"
+      "section": "Billing and usage",
+      "jobs": [
+        "Bill for usage"
+      ],
+      "tags": {
+        "languages": [
+          "unknown"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "GrowthBook",
       "url": "https://github.com/growthbook/growthbook",
       "description": "A/B testing and feature flags that read results from your own warehouse.",
       "license": "MIT",
-      "section": "Experiments and feature flags"
+      "section": "Experiments and feature flags",
+      "jobs": [
+        "Test a change on part of the traffic",
+        "Turn features on for some users"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Unleash",
       "url": "https://github.com/Unleash/unleash",
       "description": "Feature flags with gradual rollouts.",
       "license": "AGPL-3.0",
-      "section": "Experiments and feature flags"
+      "section": "Experiments and feature flags",
+      "jobs": [
+        "Turn features on for some users"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "LiveKit Agents",
       "url": "https://github.com/livekit/agents",
       "description": "A framework for building realtime voice agents.",
       "license": "Apache-2.0",
-      "section": "Voice agents"
+      "section": "Voice agents",
+      "jobs": [
+        "Build a voice agent"
+      ],
+      "tags": {
+        "languages": [
+          "Python"
+        ],
+        "install": "library",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Pipecat",
       "url": "https://github.com/pipecat-ai/pipecat",
       "description": "A Python framework for voice and multimodal conversational agents.",
       "license": "BSD",
-      "section": "Voice agents"
+      "section": "Voice agents",
+      "jobs": [
+        "Build a voice agent"
+      ],
+      "tags": {
+        "languages": [
+          "Python"
+        ],
+        "install": "library",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Account Research Brief",
       "url": "https://github.com/shenrydev/account-research-brief",
       "description": "Turns pasted notes about one account into a one-page brief with six fixed sections and every signal quoted from your text.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Write an account brief from notes"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
     },
     {
       "name": "CAC Payback and LTV Calculator",
       "url": "https://github.com/shenrydev/cac-payback-ltv-calculator",
       "description": "Works out customer acquisition cost, payback period and lifetime value, and shows which definition each one uses.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Work out acquisition cost and payback"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
     },
     {
       "name": "Call Transcript to CRM Notes",
       "url": "https://github.com/shenrydev/call-transcript-to-crm-notes",
       "description": "Turns a pasted sales call transcript into CRM-ready notes, with every next step quoted with who said it and when.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Turn a call transcript into CRM notes"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
     },
     {
       "name": "GTM Systems Scorecard",
       "url": "https://github.com/shenrydev/GTM-Systems-Scorecard",
       "description": "Grades your go-to-market systems from your own answers and ranks the gaps to fix first, in the browser.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Grade go-to-market systems"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
     },
     {
       "name": "ICP Account Scorer",
       "url": "https://github.com/shenrydev/ICP-account-scorer",
       "description": "Scores every account in a CSV from 0 to 100 against your ideal customer profile, with a tier and the reasons.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Score leads and accounts"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
     },
     {
       "name": "Pipeline Coverage Calculator",
       "url": "https://github.com/shenrydev/pipeline-coverage-calculator",
       "description": "Shows whether open pipeline covers the target, how much more is needed and the last day to create it.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Check pipeline against a target"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
     },
     {
       "name": "Rev Share and Payout Calculator",
       "url": "https://github.com/shenrydev/rev-share-payout-calculator",
       "description": "Works out partner payouts, tiers, holds and statements from one CSV, in the browser.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Work out partner payouts"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Reverse Funnel Calculator",
       "url": "https://github.com/shenrydev/reverse-funnel-calculator",
       "description": "Works back from a revenue target to the deals, meetings and leads needed and the dates they must exist.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Plan the leads and deals a target needs"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
     },
     {
       "name": "Sales Capacity Planner",
       "url": "https://github.com/shenrydev/sales-capacity-planner",
       "description": "Shows how many reps you need, hired by when, to hit a bookings target, with capacity month by month.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Plan sales hiring against a target"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
     },
     {
       "name": "Speed-to-Lead Calculator",
       "url": "https://github.com/shenrydev/speed-to-lead-calculator",
       "description": "Measures how fast a team answers new leads and what the delay costs, in the browser.",
       "license": "MIT",
-      "section": "RevOps calculators and audits"
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Measure how fast leads get an answer"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Agent Guardrail Starter",
       "url": "https://github.com/shenrydev/agent-guardrail-starter",
       "description": "Puts a plan, limits, approval, a receipt and an undo between an agent and changes to CRM records.",
       "license": "MIT",
-      "section": "Agent skills and MCP servers for GTM"
+      "section": "Agent skills and MCP servers for GTM",
+      "jobs": [
+        "Put limits on an agent that changes records"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
     },
     {
       "name": "GTM Agent Skills",
       "url": "https://github.com/shenrydev/gtm-agent-skills",
       "description": "Skills that teach a coding agent pipeline hygiene, lead routing audits and other RevOps jobs.",
       "license": "MIT",
-      "section": "Agent skills and MCP servers for GTM"
+      "section": "Agent skills and MCP servers for GTM",
+      "jobs": [
+        "Audit a CRM export",
+        "Give an agent RevOps jobs to do"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "agent add-on",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "GTM MCP Server",
       "url": "https://github.com/shenrydev/GTMMCPserver",
       "description": "A read-only local server with tools for auditing CRM exports.",
       "license": "MIT",
-      "section": "Agent skills and MCP servers for GTM"
+      "section": "Agent skills and MCP servers for GTM",
+      "jobs": [
+        "Audit a CRM export",
+        "Give an agent RevOps jobs to do"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "agent add-on",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "RevOps Plugin for Claude Code",
       "url": "https://github.com/shenrydev/RevOpspluginforClaudeCode",
       "description": "Skills, an analyst agent and a local server in one install.",
       "license": "MIT",
-      "section": "Agent skills and MCP servers for GTM"
+      "section": "Agent skills and MCP servers for GTM",
+      "jobs": [
+        "Audit a CRM export",
+        "Give an agent RevOps jobs to do"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "agent add-on",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Airbyte",
       "url": "https://github.com/airbytehq/airbyte",
       "description": "Connectors that copy data from business apps into a warehouse.",
       "license": "Elastic-2.0",
-      "section": "Source available, not open source"
+      "section": "Source available, not open source",
+      "jobs": [
+        "Load data from business apps into a warehouse"
+      ],
+      "tags": {
+        "languages": [
+          "Python",
+          "Kotlin"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "n8n",
       "url": "https://github.com/n8n-io/n8n",
       "description": "A visual workflow builder with a large library of app connections.",
       "license": "Sustainable Use License",
-      "section": "Source available, not open source"
+      "section": "Source available, not open source",
+      "jobs": [
+        "Connect business apps"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "NocoDB",
       "url": "https://github.com/nocodb/nocodb",
       "description": "A spreadsheet-style interface on top of a database.",
       "license": "Sustainable Use License",
-      "section": "Source available, not open source"
+      "section": "Source available, not open source",
+      "jobs": [
+        "Use a database like a spreadsheet"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript",
+          "Vue"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "RudderStack",
       "url": "https://github.com/rudderlabs/rudder-server",
       "description": "Collects customer events and routes them to your warehouse and tools.",
       "license": "Elastic-2.0",
-      "section": "Source available, not open source"
+      "section": "Source available, not open source",
+      "jobs": [
+        "Send product events to a warehouse"
+      ],
+      "tags": {
+        "languages": [
+          "Go"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
     },
     {
       "name": "Typebot",
       "url": "https://github.com/baptisteArno/typebot.io",
       "description": "A builder for chat-style forms and lead capture bots.",
       "license": "FSL-1.1",
-      "section": "Source available, not open source"
+      "section": "Source available, not open source",
+      "jobs": [
+        "Capture leads with a chat bot",
+        "Collect survey and form answers"
+      ],
+      "tags": {
+        "languages": [
+          "TypeScript"
+        ],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "Answer chat and email in one inbox",
+      "projects": [
+        "Chatwoot"
+      ]
+    },
+    {
+      "name": "Audit a CRM export",
+      "projects": [
+        "GTM Agent Skills",
+        "GTM MCP Server",
+        "RevOps Plugin for Claude Code"
+      ]
+    },
+    {
+      "name": "Bill for usage",
+      "projects": [
+        "Lago"
+      ]
+    },
+    {
+      "name": "Bill subscriptions",
+      "projects": [
+        "Kill Bill"
+      ]
+    },
+    {
+      "name": "Build a custom CRM",
+      "projects": [
+        "Atomic CRM"
+      ]
+    },
+    {
+      "name": "Build a voice agent",
+      "projects": [
+        "LiveKit Agents",
+        "Pipecat"
+      ]
+    },
+    {
+      "name": "Build dashboards",
+      "projects": [
+        "Apache Superset",
+        "Lightdash",
+        "Metabase",
+        "Redash"
+      ]
+    },
+    {
+      "name": "Build internal tools",
+      "projects": [
+        "Windmill"
+      ]
+    },
+    {
+      "name": "Capture leads with a chat bot",
+      "projects": [
+        "Typebot"
+      ]
+    },
+    {
+      "name": "Check pipeline against a target",
+      "projects": [
+        "Pipeline Coverage Calculator"
+      ]
+    },
+    {
+      "name": "Clean messy tables",
+      "projects": [
+        "OpenRefine"
+      ]
+    },
+    {
+      "name": "Collect survey and form answers",
+      "projects": [
+        "Formbricks",
+        "HeyForm",
+        "PostHog",
+        "Typebot"
+      ]
+    },
+    {
+      "name": "Connect business apps",
+      "projects": [
+        "Activepieces",
+        "n8n"
+      ]
+    },
+    {
+      "name": "Define metrics in one place",
+      "projects": [
+        "Cube"
+      ]
+    },
+    {
+      "name": "Find duplicate records",
+      "projects": [
+        "CRM Dedupe Auditor",
+        "dedupe",
+        "Dedupe CLI",
+        "Splink",
+        "Zingg"
+      ]
+    },
+    {
+      "name": "Get a document signed",
+      "projects": [
+        "Documenso",
+        "DocuSeal"
+      ]
+    },
+    {
+      "name": "Give an agent RevOps jobs to do",
+      "projects": [
+        "GTM Agent Skills",
+        "GTM MCP Server",
+        "RevOps Plugin for Claude Code"
+      ]
+    },
+    {
+      "name": "Grade go-to-market systems",
+      "projects": [
+        "GTM Systems Scorecard"
+      ]
+    },
+    {
+      "name": "Keep contacts and deals",
+      "projects": [
+        "Atomic CRM",
+        "EspoCRM",
+        "Frappe CRM",
+        "Krayin",
+        "SuiteCRM",
+        "Twenty"
+      ]
+    },
+    {
+      "name": "Let people book a meeting",
+      "projects": [
+        "Cal.com"
+      ]
+    },
+    {
+      "name": "Load data from business apps into a warehouse",
+      "projects": [
+        "Airbyte",
+        "dlt",
+        "Meltano"
+      ]
+    },
+    {
+      "name": "Match records across systems",
+      "projects": [
+        "dedupe",
+        "Splink",
+        "Zingg"
+      ]
+    },
+    {
+      "name": "Measure how fast leads get an answer",
+      "projects": [
+        "Speed-to-Lead Calculator"
+      ]
+    },
+    {
+      "name": "Model data with SQL",
+      "projects": [
+        "dbt Core"
+      ]
+    },
+    {
+      "name": "Plan sales hiring against a target",
+      "projects": [
+        "Sales Capacity Planner"
+      ]
+    },
+    {
+      "name": "Plan the leads and deals a target needs",
+      "projects": [
+        "Reverse Funnel Calculator"
+      ]
+    },
+    {
+      "name": "Publish reports as a website",
+      "projects": [
+        "Evidence"
+      ]
+    },
+    {
+      "name": "Put limits on an agent that changes records",
+      "projects": [
+        "Agent Guardrail Starter"
+      ]
+    },
+    {
+      "name": "Run automated message journeys",
+      "projects": [
+        "Dittofeed",
+        "Mautic"
+      ]
+    },
+    {
+      "name": "Run jobs on a schedule or a trigger",
+      "projects": [
+        "Huginn",
+        "Kestra",
+        "Windmill"
+      ]
+    },
+    {
+      "name": "Schedule social media posts",
+      "projects": [
+        "Postiz"
+      ]
+    },
+    {
+      "name": "Score leads and accounts",
+      "projects": [
+        "ICP Account Scorer",
+        "Mautic"
+      ]
+    },
+    {
+      "name": "See where website visitors come from",
+      "projects": [
+        "Matomo",
+        "OpenPanel",
+        "Plausible Analytics",
+        "Umami"
+      ]
+    },
+    {
+      "name": "Send a newsletter",
+      "projects": [
+        "Keila",
+        "listmonk",
+        "Plunk"
+      ]
+    },
+    {
+      "name": "Send product events to a warehouse",
+      "projects": [
+        "Jitsu",
+        "RudderStack"
+      ]
+    },
+    {
+      "name": "Send transactional email",
+      "projects": [
+        "Plunk"
+      ]
+    },
+    {
+      "name": "Share a document and see who viewed it",
+      "projects": [
+        "Papermark"
+      ]
+    },
+    {
+      "name": "Shorten and count campaign links",
+      "projects": [
+        "Dub",
+        "Kutt",
+        "Shlink",
+        "YOURLS"
+      ]
+    },
+    {
+      "name": "Test a change on part of the traffic",
+      "projects": [
+        "GrowthBook"
+      ]
+    },
+    {
+      "name": "Test data before it reaches a report",
+      "projects": [
+        "Great Expectations"
+      ]
+    },
+    {
+      "name": "Track what users do in a product",
+      "projects": [
+        "OpenPanel",
+        "PostHog"
+      ]
+    },
+    {
+      "name": "Turn a call transcript into CRM notes",
+      "projects": [
+        "Call Transcript to CRM Notes"
+      ]
+    },
+    {
+      "name": "Turn features on for some users",
+      "projects": [
+        "GrowthBook",
+        "Unleash"
+      ]
+    },
+    {
+      "name": "Use a database like a spreadsheet",
+      "projects": [
+        "NocoDB"
+      ]
+    },
+    {
+      "name": "Work out acquisition cost and payback",
+      "projects": [
+        "CAC Payback and LTV Calculator"
+      ]
+    },
+    {
+      "name": "Work out partner payouts",
+      "projects": [
+        "Rev Share and Payout Calculator"
+      ]
+    },
+    {
+      "name": "Write an account brief from notes",
+      "projects": [
+        "Account Research Brief"
+      ]
     }
   ]
 }

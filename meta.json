@@ -1,0 +1,719 @@
+{
+  "jobs": [
+    "Answer chat and email in one inbox",
+    "Audit a CRM export",
+    "Bill for usage",
+    "Bill subscriptions",
+    "Build a custom CRM",
+    "Build a voice agent",
+    "Build dashboards",
+    "Build internal tools",
+    "Capture leads with a chat bot",
+    "Check pipeline against a target",
+    "Clean messy tables",
+    "Collect survey and form answers",
+    "Connect business apps",
+    "Define metrics in one place",
+    "Find duplicate records",
+    "Get a document signed",
+    "Give an agent RevOps jobs to do",
+    "Grade go-to-market systems",
+    "Keep contacts and deals",
+    "Let people book a meeting",
+    "Load data from business apps into a warehouse",
+    "Match records across systems",
+    "Measure how fast leads get an answer",
+    "Model data with SQL",
+    "Plan sales hiring against a target",
+    "Plan the leads and deals a target needs",
+    "Publish reports as a website",
+    "Put limits on an agent that changes records",
+    "Run automated message journeys",
+    "Run jobs on a schedule or a trigger",
+    "Schedule social media posts",
+    "Score leads and accounts",
+    "See where website visitors come from",
+    "Send a newsletter",
+    "Send product events to a warehouse",
+    "Send transactional email",
+    "Share a document and see who viewed it",
+    "Shorten and count campaign links",
+    "Test a change on part of the traffic",
+    "Test data before it reaches a report",
+    "Track what users do in a product",
+    "Turn a call transcript into CRM notes",
+    "Turn features on for some users",
+    "Use a database like a spreadsheet",
+    "Work out acquisition cost and payback",
+    "Work out partner payouts",
+    "Write an account brief from notes"
+  ],
+  "entries": {
+    "https://github.com/marmelab/atomic-crm": {
+      "jobs": ["Build a custom CRM", "Keep contacts and deals"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/espocrm/espocrm": {
+      "jobs": ["Keep contacts and deals"],
+      "tags": {
+        "languages": ["PHP", "JavaScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/frappe/crm": {
+      "jobs": ["Keep contacts and deals"],
+      "tags": {
+        "languages": ["JavaScript", "Python", "Vue"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/krayin/laravel-crm": {
+      "jobs": ["Keep contacts and deals"],
+      "tags": {
+        "languages": ["PHP"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/salesagility/SuiteCRM": {
+      "jobs": ["Keep contacts and deals"],
+      "tags": {
+        "languages": ["PHP"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/twentyhq/twenty": {
+      "jobs": ["Keep contacts and deals"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/crm-dedupe-auditor": {
+      "jobs": ["Find duplicate records"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/dedupeio/dedupe": {
+      "jobs": ["Find duplicate records", "Match records across systems"],
+      "tags": {
+        "languages": ["Python"],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/Dedupe-CLI": {
+      "jobs": ["Find duplicate records"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/great-expectations/great_expectations": {
+      "jobs": ["Test data before it reaches a report"],
+      "tags": {
+        "languages": ["Python"],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/OpenRefine/OpenRefine": {
+      "jobs": ["Clean messy tables"],
+      "tags": {
+        "languages": ["Java"],
+        "install": "desktop app",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/moj-analytical-services/splink": {
+      "jobs": ["Find duplicate records", "Match records across systems"],
+      "tags": {
+        "languages": ["Python"],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/zinggAI/zingg": {
+      "jobs": ["Find duplicate records", "Match records across systems"],
+      "tags": {
+        "languages": ["Java"],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/dittofeed/dittofeed": {
+      "jobs": ["Run automated message journeys"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/pentacent/keila": {
+      "jobs": ["Send a newsletter"],
+      "tags": {
+        "languages": ["Elixir"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/knadh/listmonk": {
+      "jobs": ["Send a newsletter"],
+      "tags": {
+        "languages": ["Go", "TypeScript", "JavaScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/mautic/mautic": {
+      "jobs": ["Run automated message journeys", "Score leads and accounts"],
+      "tags": {
+        "languages": ["PHP"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/useplunk/plunk": {
+      "jobs": ["Send a newsletter", "Send transactional email"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/matomo-org/matomo": {
+      "jobs": ["See where website visitors come from"],
+      "tags": {
+        "languages": ["PHP"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/openpanel-dev/openpanel": {
+      "jobs": ["See where website visitors come from", "Track what users do in a product"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/plausible/analytics": {
+      "jobs": ["See where website visitors come from"],
+      "tags": {
+        "languages": ["Elixir"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/PostHog/posthog": {
+      "jobs": ["Collect survey and form answers", "Track what users do in a product"],
+      "tags": {
+        "languages": ["Python", "TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/umami-software/umami": {
+      "jobs": ["See where website visitors come from"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/apache/superset": {
+      "jobs": ["Build dashboards"],
+      "tags": {
+        "languages": ["TypeScript", "Python"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/cube-js/cube": {
+      "jobs": ["Define metrics in one place"],
+      "tags": {
+        "languages": ["Rust", "TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/evidence-dev/evidence": {
+      "jobs": ["Publish reports as a website"],
+      "tags": {
+        "languages": ["TypeScript", "Svelte"],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/lightdash/lightdash": {
+      "jobs": ["Build dashboards"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/metabase/metabase": {
+      "jobs": ["Build dashboards"],
+      "tags": {
+        "languages": ["TypeScript", "Clojure"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/getredash/redash": {
+      "jobs": ["Build dashboards"],
+      "tags": {
+        "languages": ["JavaScript", "TypeScript", "Python"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/dbt-labs/dbt-core": {
+      "jobs": ["Model data with SQL"],
+      "tags": {
+        "languages": ["Rust", "TypeScript"],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/dlt-hub/dlt": {
+      "jobs": ["Load data from business apps into a warehouse"],
+      "tags": {
+        "languages": ["Python"],
+        "install": "library",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/jitsucom/jitsu": {
+      "jobs": ["Send product events to a warehouse"],
+      "tags": {
+        "languages": ["TypeScript", "Go"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/meltano/meltano": {
+      "jobs": ["Load data from business apps into a warehouse"],
+      "tags": {
+        "languages": ["Python", "JavaScript"],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/activepieces/activepieces": {
+      "jobs": ["Connect business apps"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/huginn/huginn": {
+      "jobs": ["Run jobs on a schedule or a trigger"],
+      "tags": {
+        "languages": ["Ruby"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/kestra-io/kestra": {
+      "jobs": ["Run jobs on a schedule or a trigger"],
+      "tags": {
+        "languages": ["Java", "TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/windmill-labs/windmill": {
+      "jobs": ["Build internal tools", "Run jobs on a schedule or a trigger"],
+      "tags": {
+        "languages": ["Svelte", "TypeScript", "Rust"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/calcom/cal.com": {
+      "jobs": ["Let people book a meeting"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/chatwoot/chatwoot": {
+      "jobs": ["Answer chat and email in one inbox"],
+      "tags": {
+        "languages": ["Ruby", "Vue", "JavaScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/formbricks/formbricks": {
+      "jobs": ["Collect survey and form answers"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/heyform/heyform": {
+      "jobs": ["Collect survey and form answers"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/dubinc/dub": {
+      "jobs": ["Shorten and count campaign links"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/thedevs-network/kutt": {
+      "jobs": ["Shorten and count campaign links"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shlinkio/shlink": {
+      "jobs": ["Shorten and count campaign links"],
+      "tags": {
+        "languages": ["PHP"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/YOURLS/YOURLS": {
+      "jobs": ["Shorten and count campaign links"],
+      "tags": {
+        "languages": ["PHP"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/gitroomhq/postiz-app": {
+      "jobs": ["Schedule social media posts"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/documenso/documenso": {
+      "jobs": ["Get a document signed"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/docusealco/docuseal": {
+      "jobs": ["Get a document signed"],
+      "tags": {
+        "languages": ["Ruby"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/mfts/papermark": {
+      "jobs": ["Share a document and see who viewed it"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "yes"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/killbill/killbill": {
+      "jobs": ["Bill subscriptions"],
+      "tags": {
+        "languages": ["Java"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/getlago/lago": {
+      "jobs": ["Bill for usage"],
+      "tags": {
+        "languages": ["unknown"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/growthbook/growthbook": {
+      "jobs": ["Test a change on part of the traffic", "Turn features on for some users"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/Unleash/unleash": {
+      "jobs": ["Turn features on for some users"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/livekit/agents": {
+      "jobs": ["Build a voice agent"],
+      "tags": {
+        "languages": ["Python"],
+        "install": "library",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/pipecat-ai/pipecat": {
+      "jobs": ["Build a voice agent"],
+      "tags": {
+        "languages": ["Python"],
+        "install": "library",
+        "apiKey": "unknown"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/account-research-brief": {
+      "jobs": ["Write an account brief from notes"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
+    },
+    "https://github.com/shenrydev/cac-payback-ltv-calculator": {
+      "jobs": ["Work out acquisition cost and payback"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
+    },
+    "https://github.com/shenrydev/call-transcript-to-crm-notes": {
+      "jobs": ["Turn a call transcript into CRM notes"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
+    },
+    "https://github.com/shenrydev/GTM-Systems-Scorecard": {
+      "jobs": ["Grade go-to-market systems"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
+    },
+    "https://github.com/shenrydev/ICP-account-scorer": {
+      "jobs": ["Score leads and accounts"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
+    },
+    "https://github.com/shenrydev/pipeline-coverage-calculator": {
+      "jobs": ["Check pipeline against a target"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
+    },
+    "https://github.com/shenrydev/rev-share-payout-calculator": {
+      "jobs": ["Work out partner payouts"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/reverse-funnel-calculator": {
+      "jobs": ["Plan the leads and deals a target needs"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
+    },
+    "https://github.com/shenrydev/sales-capacity-planner": {
+      "jobs": ["Plan sales hiring against a target"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-30"
+    },
+    "https://github.com/shenrydev/speed-to-lead-calculator": {
+      "jobs": ["Measure how fast leads get an answer"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/agent-guardrail-starter": {
+      "jobs": ["Put limits on an agent that changes records"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "CLI",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-29"
+    },
+    "https://github.com/shenrydev/gtm-agent-skills": {
+      "jobs": ["Audit a CRM export", "Give an agent RevOps jobs to do"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "agent add-on",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/GTMMCPserver": {
+      "jobs": ["Audit a CRM export", "Give an agent RevOps jobs to do"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "agent add-on",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/shenrydev/RevOpspluginforClaudeCode": {
+      "jobs": ["Audit a CRM export", "Give an agent RevOps jobs to do"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "agent add-on",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/airbytehq/airbyte": {
+      "jobs": ["Load data from business apps into a warehouse"],
+      "tags": {
+        "languages": ["Python", "Kotlin"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/n8n-io/n8n": {
+      "jobs": ["Connect business apps"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/nocodb/nocodb": {
+      "jobs": ["Use a database like a spreadsheet"],
+      "tags": {
+        "languages": ["TypeScript", "Vue"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/rudderlabs/rudder-server": {
+      "jobs": ["Send product events to a warehouse"],
+      "tags": {
+        "languages": ["Go"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    },
+    "https://github.com/baptisteArno/typebot.io": {
+      "jobs": ["Capture leads with a chat bot", "Collect survey and form answers"],
+      "tags": {
+        "languages": ["TypeScript"],
+        "install": "self-run server",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-27"
+    }
+  }
+}
