@@ -1,9 +1,9 @@
 {
   "source": "README.md",
   "totals": {
-    "projects": 74,
+    "projects": 75,
     "sections": 17,
-    "openSource": 69,
+    "openSource": 70,
     "sourceAvailable": 5
   },
   "sections": [
@@ -65,7 +65,7 @@
     },
     {
       "name": "RevOps calculators and audits",
-      "count": 10
+      "count": 11
     },
     {
       "name": "Agent skills and MCP servers for GTM",
@@ -79,7 +79,7 @@
   "licenses": [
     {
       "name": "MIT",
-      "count": 35
+      "count": 36
     },
     {
       "name": "AGPL-3.0",
@@ -1294,6 +1294,24 @@
       "lastChecked": "2026-12-30"
     },
     {
+      "name": "Sales Commission Calculator",
+      "url": "https://github.com/shenrydev/sales-commission-calculator",
+      "description": "Works out what each rep is paid on a set of closed deals under a tiered plan, with the working shown line by line.",
+      "license": "MIT",
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Work out sales commission"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-31"
+    },
+    {
       "name": "Speed-to-Lead Calculator",
       "url": "https://github.com/shenrydev/speed-to-lead-calculator",
       "description": "Measures how fast a team answers new leads and what the delay costs, in the browser.",
@@ -1796,6 +1814,12 @@
       "name": "Work out partner payouts",
       "projects": [
         "Rev Share and Payout Calculator"
+      ]
+    },
+    {
+      "name": "Work out sales commission",
+      "projects": [
+        "Sales Commission Calculator"
       ]
     },
     {

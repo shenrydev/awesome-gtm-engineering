@@ -15,7 +15,7 @@ Every project here has public source code you can read and run yourself. Each en
 - **Not an endorsement.** Being listed means the project fits the list. It is not a review, and no project paid or asked to be here.
 - **The maintainer's own tools are on the list.** They are named under [Who keeps this list](#who-keeps-this-list) and follow the same rules as every other entry.
 
-License checks: 65 entries were last checked on December 27, 2026. The 5 entries added on December 29, 2026 and the 4 entries added on December 30, 2026 were checked on the day they were added, each from the LICENSE file in its repository.
+License checks: 65 entries were last checked on December 27, 2026. The 5 entries added on December 29, 2026, the 4 entries added on December 30, 2026 and the 1 entry added on December 31, 2026 were checked on the day they were added, each from the LICENSE file in its repository.
 
 ## Starter stacks
 
@@ -66,7 +66,7 @@ A team that keeps its revenue data in a warehouse.
 
 ## At a glance
 
-74 projects in 17 sections: 69 open source, 5 source available.
+75 projects in 17 sections: 70 open source, 5 source available.
 
 | Section | Projects |
 | --- | ---: |
@@ -84,13 +84,13 @@ A team that keeps its revenue data in a warehouse.
 | Billing and usage | 2 |
 | Experiments and feature flags | 2 |
 | Voice agents | 2 |
-| RevOps calculators and audits | 10 |
+| RevOps calculators and audits | 11 |
 | Agent skills and MCP servers for GTM | 4 |
 | Source available, not open source | 5 |
 
 | License | Projects |
 | --- | ---: |
-| MIT | 35 |
+| MIT | 36 |
 | AGPL-3.0 | 21 |
 | Apache-2.0 | 8 |
 | BSD | 3 |
@@ -269,6 +269,7 @@ Small tools that answer one revenue question from a file, a few numbers or text 
 - [Rev Share and Payout Calculator](https://github.com/shenrydev/rev-share-payout-calculator) - Works out partner payouts, tiers, holds and statements from one CSV, in the browser. `MIT`
 - [Reverse Funnel Calculator](https://github.com/shenrydev/reverse-funnel-calculator) - Works back from a revenue target to the deals, meetings and leads needed and the dates they must exist. `MIT`
 - [Sales Capacity Planner](https://github.com/shenrydev/sales-capacity-planner) - Shows how many reps you need, hired by when, to hit a bookings target, with capacity month by month. `MIT`
+- [Sales Commission Calculator](https://github.com/shenrydev/sales-commission-calculator) - Works out what each rep is paid on a set of closed deals under a tiered plan, with the working shown line by line. `MIT`
 - [Speed-to-Lead Calculator](https://github.com/shenrydev/speed-to-lead-calculator) - Measures how fast a team answers new leads and what the delay costs, in the browser. `MIT`
 
 ## Agent skills and MCP servers for GTM
@@ -292,7 +293,7 @@ You can read and self-host the code of these projects, but their licenses limit 
 
 ## Index by job
 
-Every project on the list under the job it does: 47 jobs for 74 projects. A project that does more than one job is in more than one row. Jobs and projects are in alphabetical order, so the order is not a ranking. Each name links to the project's section.
+Every project on the list under the job it does: 48 jobs for 75 projects. A project that does more than one job is in more than one row. Jobs and projects are in alphabetical order, so the order is not a ranking. Each name links to the project's section.
 
 | Job | Projects |
 | --- | --- |
@@ -342,6 +343,7 @@ Every project on the list under the job it does: 47 jobs for 74 projects. A proj
 | Use a database like a spreadsheet | [NocoDB](#source-available-not-open-source) (source available) |
 | Work out acquisition cost and payback | [CAC Payback and LTV Calculator](#revops-calculators-and-audits) |
 | Work out partner payouts | [Rev Share and Payout Calculator](#revops-calculators-and-audits) |
+| Work out sales commission | [Sales Commission Calculator](#revops-calculators-and-audits) |
 | Write an account brief from notes | [Account Research Brief](#revops-calculators-and-audits) |
 
 This table is made from `meta.json` with `node scripts/meta.js --write`. A check fails if an entry has no job or if this table is out of date.
@@ -421,6 +423,7 @@ The tags are entered by hand from each project's own repository and documents. A
 | [RevOps Plugin for Claude Code](#agent-skills-and-mcp-servers-for-gtm) | JavaScript | agent add-on | no |
 | [RudderStack](#source-available-not-open-source) (source available) | Go | self-run server | no |
 | [Sales Capacity Planner](#revops-calculators-and-audits) | JavaScript | browser | no |
+| [Sales Commission Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
 | [Shlink](#links-and-campaign-tracking) | PHP | self-run server | no |
 | [Speed-to-Lead Calculator](#revops-calculators-and-audits) | JavaScript | browser | no |
 | [Splink](#data-quality-and-deduplication) | Python | library | no |
@@ -458,6 +461,7 @@ Sean Henry maintains it. These entries above are the maintainer's own tools, all
 - Reverse Funnel Calculator
 - RevOps Plugin for Claude Code
 - Sales Capacity Planner
+- Sales Commission Calculator
 - Speed-to-Lead Calculator
 
 They are held to the same rules as every other entry. A check fails if any of them is on the list and not named here. More about each at [seankhenry.com](https://seankhenry.com/#tools).

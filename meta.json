@@ -46,6 +46,7 @@
     "Use a database like a spreadsheet",
     "Work out acquisition cost and payback",
     "Work out partner payouts",
+    "Work out sales commission",
     "Write an account brief from notes"
   ],
   "entries": {
@@ -624,6 +625,15 @@
         "apiKey": "no"
       },
       "lastChecked": "2026-12-30"
+    },
+    "https://github.com/shenrydev/sales-commission-calculator": {
+      "jobs": ["Work out sales commission"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2026-12-31"
     },
     "https://github.com/shenrydev/speed-to-lead-calculator": {
       "jobs": ["Measure how fast leads get an answer"],
