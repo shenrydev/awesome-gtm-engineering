@@ -437,3 +437,14 @@ test('the meta script reads two files, writes the README only and uses no networ
   assert.ok(!/Date\.now|hostname|node:os|cwd\(/.test(src));
   assert.ok(!/20\d\d-\d\d-\d\d/.test(metaFile.indexLines(entries, meta).concat(metaFile.tagLines(entries, meta)).join('\n')), 'no date in the generated sections');
 });
+
+test('the documents say how to keep meta.json, and the security page names the new files', () => {
+  const contributing = fs.readFileSync(path.join(ROOT, 'CONTRIBUTING.md'), 'utf8');
+  const security = fs.readFileSync(path.join(ROOT, 'SECURITY.md'), 'utf8');
+  for (const word of ['`meta.json`', 'node scripts/meta.js --write', 'node scripts/meta.js --stale 30', '`lastChecked`', 'unknown']) {
+    assert.ok(contributing.includes(word), `the contributing guide mentions ${word}`);
+  }
+  for (const v of metaFile.INSTALL.concat(metaFile.API_KEY)) assert.ok(contributing.includes(`\`${v}\``), `the contributing guide lists ${v}`);
+  for (const f of ['`meta.json`', '`scripts/meta.js`', '`test/meta.test.js`']) assert.ok(security.includes(f), `the security page names ${f}`);
+  assert.ok(lines.some((l) => l.includes('node scripts/meta.js --stale 30')), 'the README says how to list stale entries');
+});

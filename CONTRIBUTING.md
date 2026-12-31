@@ -34,7 +34,9 @@ Rules the check enforces:
 - Entries are in alphabetical order inside their section.
 - A project appears once. Letter case in the link does not make it a different project.
 - The "At a glance" counts match the list.
-- `list.json` matches the list.
+- `list.json` matches the list and `meta.json`.
+- Every entry has a record in `meta.json` with one to three jobs, three tags and a real `lastChecked` date written as `2026-12-27`.
+- The "Index by job" and "Tags" sections of the README match `meta.json`.
 - Every project in a starter stack is on the list, with the same license.
 - Every entry that links to the maintainer's own account is named under "Who keeps this list", and nothing else is named there.
 - No long dashes, images, tracking parameters or referral links.
@@ -67,11 +69,52 @@ Run it without `--markdown` to see the counts as plain text. The script reads `R
 node scripts/build-json.js
 ```
 
-Do not edit `list.json` by hand. The script reads `README.md`, writes `list.json` and nothing else, and uses no network. It stops if a line in a list section is not a well-formed entry. To see whether the file is current without writing it, run `node scripts/build-json.js --check`. The check fails if `list.json` and the README disagree.
+Do not edit `list.json` by hand. The script reads `README.md` and `meta.json`, writes `list.json` and nothing else, and uses no network. It stops if a line in a list section is not a well-formed entry. To see whether the file is current without writing it, run `node scripts/build-json.js --check`. The check fails if `list.json` disagrees with the README or with `meta.json`.
+
+## Add the jobs, tags and check date
+
+`meta.json` holds the facts that are entered by hand. It has a list of jobs, then one record per project, under the project's link exactly as it is written in the README:
+
+```json
+"https://github.com/owner/repo": {
+  "jobs": ["Find duplicate records"],
+  "tags": {
+    "languages": ["Python"],
+    "install": "library",
+    "apiKey": "no"
+  },
+  "lastChecked": "2026-12-27"
+}
+```
+
+- **`jobs`**: one to three jobs from the list at the top of the file. Use a job that is already there when one fits. If none does, add a new one to the list, in alphabetical order: a few plain words that start with a capital and say what gets done, such as "Send a newsletter". A job is not praise and not a category of software.
+- **`languages`**: the one to three languages that hold most of the source files in the repository. Name a second or third only when it has at least a quarter as many files as the first.
+- **`install`**: how you run it. One of `self-run server`, `CLI`, `library`, `browser`, `desktop app`, `agent add-on` or `unknown`.
+- **`apiKey`**: `yes` when the project's own setup guide asks for an account or a key at an outside service before its main job works, `no` when it does not, or `unknown`. A database, a mail server or a key the project makes for itself does not count.
+- **`lastChecked`**: the day you read the LICENSE file in the repository, as year, month and day. Change it only when you read the file again.
+
+Take every tag from the project's own repository and documents. If they do not settle it, write `unknown` (for languages, `["unknown"]`). Do not guess: an honest `unknown` is better than a wrong tag.
+
+Then write the two README sections that are made from this file, and `list.json`:
+
+```bash
+node scripts/meta.js --write
+node scripts/build-json.js
+```
+
+Do not edit the "Index by job" or "Tags" sections by hand. Run `node scripts/meta.js` with no flag to see what is wrong without writing anything. The script reads `README.md` and `meta.json`, writes `README.md` only with `--write`, and uses no network.
+
+To list the entries whose license has not been checked in the last 30 days, oldest first:
+
+```bash
+node scripts/meta.js --stale 30
+```
+
+Any whole number of days works. Add `--today 2027-03-01` to count from a date you give. This only prints a list. It changes nothing and does not make the check fail.
 
 ## Update the license check note
 
-The line that starts with "License checks:" in the README says how many entries were checked on which date. When you add an entry, read the LICENSE file in its repository and add it to the note under the date you read it. When you remove one, lower the count. Do not move the older entries to a new date unless you read their LICENSE files again. The check fails if the counts in the note do not add up to the number of entries.
+The line that starts with "License checks:" in the README says how many entries were checked on which date. When you add an entry, read the LICENSE file in its repository and add it to the note under the date you read it. Put the same date in the entry's `lastChecked` in `meta.json`: the check fails if the note and the dates give different counts for any day. When you remove one, lower the count. Do not move the older entries to a new date unless you read their LICENSE files again. The check fails if the counts in the note do not add up to the number of entries.
 
 ## Starter stacks
 
