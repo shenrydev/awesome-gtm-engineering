@@ -432,7 +432,7 @@ test('the meta script reads two files, writes the README only and uses no networ
   assert.ok(/if \(write\) \{\s+io\.write\(render\(io\.readme, io\.meta\)\);/.test(src));
   assert.ok(!/fetch|XMLHttpRequest|WebSocket|eval\(|new Function|process\.env|process\.stdin/.test(src));
   assert.ok(!/child_process|node:(http|https|net|dns|tls|dgram|vm|worker_threads)/.test(src));
-  // The clock is read in one place, for --stale with no --today. Nothing made from meta.json holds today's date.
+  // The clock is read in one place, for the local day that the plain check and --stale with no --today count from. Nothing made from meta.json holds today's date.
   assert.strictEqual((src.match(/new Date\(\)/g) || []).length, 1);
   assert.ok(!/Date\.now|hostname|node:os|cwd\(/.test(src));
   assert.ok(!/20\d\d-\d\d-\d\d/.test(metaFile.indexLines(entries, meta).concat(metaFile.tagLines(entries, meta)).join('\n')), 'no date in the generated sections');
@@ -447,4 +447,106 @@ test('the documents say how to keep meta.json, and the security page names the n
   for (const v of metaFile.INSTALL.concat(metaFile.API_KEY)) assert.ok(contributing.includes(`\`${v}\``), `the contributing guide lists ${v}`);
   for (const f of ['`meta.json`', '`scripts/meta.js`', '`test/meta.test.js`']) assert.ok(security.includes(f), `the security page names ${f}`);
   assert.ok(lines.some((l) => l.includes('node scripts/meta.js --stale 30')), 'the README says how to list stale entries');
+});
+
+test('today is the local year, month and day, not the day in UTC', () => {
+  // A stand-in for a clock in a time zone where the local day and the UTC day differ.
+  const clock = (y, m, d) => ({
+    getFullYear: () => y, getMonth: () => m - 1, getDate: () => d,
+    toISOString: () => { throw new Error('the UTC day was read'); },
+    getUTCFullYear: () => { throw new Error('the UTC day was read'); },
+    getUTCMonth: () => { throw new Error('the UTC day was read'); },
+    getUTCDate: () => { throw new Error('the UTC day was read'); },
+  });
+  assert.strictEqual(metaFile.localDay(clock(2026, 12, 31)), '2026-12-31');
+  assert.strictEqual(metaFile.localDay(clock(2027, 1, 1)), '2027-01-01');
+  assert.strictEqual(metaFile.localDay(clock(2027, 3, 9)), '2027-03-09');
+  assert.strictEqual(metaFile.localDay(clock(987, 10, 5)), '0987-10-05');
+  assert.ok(metaFile.isDate(metaFile.localDay(clock(2028, 2, 29))));
+  // With a real date object it is the day its own local fields give.
+  const d = new Date(2027, 0, 1, 0, 30);
+  assert.strictEqual(metaFile.localDay(d), '2027-01-01');
+  const late = new Date(2026, 11, 31, 23, 30);
+  assert.strictEqual(metaFile.localDay(late), '2026-12-31');
+  // The command line takes its day from that function and from nowhere else.
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'meta.js'), 'utf8');
+  assert.ok(src.includes('today: localDay(new Date()),'));
+  assert.ok(!/new Date\(\)\.toISOString/.test(src));
+  assert.ok(!/getUTC/.test(src));
+});
+
+test('an entry whose lastChecked is after today is a problem for the plain check and for --stale', () => {
+  const m = sampleMeta(); // Alpha 2026-12-27, Beta 2026-12-30
+  assert.deepStrictEqual(metaFile.ahead(SAMPLE_ENTRIES, m, '2026-12-30'), []);
+  assert.deepStrictEqual(metaFile.ahead(SAMPLE_ENTRIES, m, '2026-12-29'), [{ name: 'Beta', url: 'https://github.com/o/beta', lastChecked: '2026-12-30' }]);
+  assert.deepStrictEqual(metaFile.ahead(SAMPLE_ENTRIES, m, '2026-12-01').map((s) => s.name), ['Alpha', 'Beta']);
+  for (const bad of ['2026-02-30', 'today', '', null, undefined, 20261231]) assert.throws(() => metaFile.ahead(SAMPLE_ENTRIES, m, bad), /not a date written as YYYY-MM-DD/);
+
+  // The plain check: the day comes from io.today. On the day itself and after it, fine.
+  for (const today of ['2026-12-30', '2026-12-31', '2027-06-01']) {
+    const r = run([], { today });
+    assert.deepStrictEqual([r.code, r.err, r.written], [0, [], []], today);
+  }
+  let r = run([], { today: '2026-12-29' });
+  assert.deepStrictEqual([r.code, r.out, r.written], [1, [], []]);
+  assert.deepStrictEqual(r.err, ['Beta: lastChecked is 2026-12-30, which is after today, 2026-12-29. A license cannot have been checked on a day that has not come. Correct the date in meta.json, or the clock or time zone of this machine.']);
+  r = run([], { today: '2026-12-26' });
+  assert.strictEqual(r.code, 1);
+  assert.strictEqual(r.err.length, 2);
+  assert.ok(r.err[0].startsWith('Alpha: lastChecked is 2026-12-27, which is after today, 2026-12-26.'));
+
+  // --stale with no --today counts from io.today and refuses the same way.
+  r = run(['--stale', '30'], { today: '2026-12-29' });
+  assert.deepStrictEqual([r.code, r.out, r.written], [1, [], []]);
+  assert.deepStrictEqual(r.err, ['Beta: lastChecked is 2026-12-30, which is after today, 2026-12-29. A license cannot have been checked on a day that has not come. Correct the date in meta.json, or the clock or time zone of this machine.']);
+  // --stale with --today: after the date given, whatever today is.
+  for (const today of ['2026-12-01', '2026-12-31', '2030-01-01']) {
+    r = run(['--stale', '0', '--today', '2026-12-28'], { today });
+    assert.deepStrictEqual([r.code, r.out, r.written], [1, [], []], today);
+    assert.deepStrictEqual(r.err, ['Beta: lastChecked is 2026-12-30, which is after 2026-12-28, the date given with --today. Give a date on or after it, or correct the date in meta.json.'], today);
+  }
+  // A --today on or after every date is fine, also when today itself is before them.
+  r = run(['--stale', '0', '--today', '2026-12-30'], { today: '2026-01-01' });
+  assert.deepStrictEqual([r.code, r.err], [0, []]);
+  assert.deepStrictEqual(r.out, ['2026-12-27      3 days  Alpha  https://github.com/o/alpha', '1 of 2 entries were not checked in the 0 days before 2026-12-30.']);
+  // An entry dated after today is still not listed as stale by the function that lists them.
+  assert.deepStrictEqual(metaFile.stale(SAMPLE_ENTRIES, m, '2026-12-01', 0), []);
+
+  // The real files, with the day fixed so this gives the same answer on any day.
+  const newest = entries.map((e) => meta.entries[e.url].lastChecked).sort().pop();
+  const real = (argv, today) => {
+    const io = { readme, meta, today, out: [], err: [], written: [] };
+    io.log = (s) => io.out.push(s);
+    io.error = (s) => io.err.push(s);
+    io.write = (s) => io.written.push(s);
+    io.code = metaFile.main(argv, io);
+    return io;
+  };
+  assert.deepStrictEqual(metaFile.ahead(entries, meta, newest), []);
+  r = real([], newest);
+  assert.deepStrictEqual([r.code, r.err], [0, []]);
+  r = real(['--stale', '99999'], newest);
+  assert.deepStrictEqual([r.code, r.err, r.out], [0, [], [`0 of ${entries.length} entries were not checked in the 99999 days before ${newest}.`]]);
+  const dayBefore = new Date(Date.parse(newest + 'T00:00:00Z') - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  r = real([], dayBefore);
+  assert.strictEqual(r.code, 1);
+  assert.strictEqual(r.err.length, entries.filter((e) => meta.entries[e.url].lastChecked === newest).length);
+  assert.deepStrictEqual(r.written, []);
+});
+
+test('the documents say how many days --stale takes and what a date after today does', () => {
+  const contributing = fs.readFileSync(path.join(ROOT, 'CONTRIBUTING.md'), 'utf8');
+  const security = fs.readFileSync(path.join(ROOT, 'SECURITY.md'), 'utf8');
+  // --stale takes 1 to 5 digits, and the documents say so.
+  let r = run(['--stale', '99999']);
+  assert.strictEqual(r.code, 0);
+  r = run(['--stale', '100000']);
+  assert.strictEqual(r.code, 2);
+  for (const text of [readme, contributing]) {
+    assert.ok(text.includes('Any whole number of days from 0 to 99999 works.'));
+    assert.ok(!/Any whole number of days works/.test(text));
+  }
+  assert.ok(readme.includes('An entry dated after today is reported as a mistake'));
+  assert.ok(contributing.includes('A `lastChecked` date after today'));
+  assert.ok(security.includes('local date'));
 });

@@ -6,6 +6,7 @@
 // Uses no network.
 //
 //   node scripts/meta.js             check meta.json against the README, write nothing
+//                                    (a lastChecked date after today is a problem)
 //   node scripts/meta.js --write     write the "Index by job" and "Tags" sections of the README
 //   node scripts/meta.js --stale 30  list entries whose license was not checked in the last 30 days
 //   node scripts/meta.js --stale 30 --today 2027-03-01   the same, counted from a date you give
@@ -40,6 +41,13 @@ function dayTime(text) {
   return new Date(t).toISOString().slice(0, 10) === text ? t : null;
 }
 const isDate = (text) => dayTime(text) !== null;
+
+// The day a clock shows where this machine is, as YYYY-MM-DD: its local year,
+// month and day. The day in UTC can be the one before or the one after.
+function localDay(date) {
+  const two = (n) => String(n).padStart(2, '0');
+  return `${String(date.getFullYear()).padStart(4, '0')}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
 
 // Every problem with meta.json for these README entries, as plain sentences.
 // An empty list means the two agree.
@@ -189,12 +197,28 @@ function stale(entries, meta, today, days) {
   return out.sort((a, b) => (b.days === null ? Infinity : b.days) - (a.days === null ? Infinity : a.days) || byName(a.name, b.name));
 }
 
+// Entries whose license check is dated after `today`, in the order of the
+// list. A check cannot have been made on a day that has not come, so each one
+// is a mistake in meta.json or in the date given.
+function ahead(entries, meta, today) {
+  const now = dayTime(today);
+  if (now === null) throw new Error(`not a date written as YYYY-MM-DD: ${today}`);
+  const out = [];
+  for (const e of entries) {
+    const m = own(meta.entries, e.url) ? meta.entries[e.url] : undefined;
+    const t = plain(m) ? dayTime(m.lastChecked) : null;
+    if (t !== null && t > now) out.push({ name: e.name, url: e.url, lastChecked: m.lastChecked });
+  }
+  return out;
+}
+
 function load() {
   return JSON.parse(fs.readFileSync(META, 'utf8'));
 }
 
 // The command line. Returns the exit code: 0 fine, 1 a problem with the
-// files, 2 a command that could not be read. io.write is null or the function
+// files, a date after today included, 2 a command that could not be read. io.today
+// is today as YYYY-MM-DD. io.write is null or the function
 // that saves the README.
 function main(argv, io) {
   const args = argv.slice();
@@ -221,8 +245,17 @@ function main(argv, io) {
     for (const p of problems) io.error(p);
     return 1;
   }
+  // The day to count from: the one given with --today, or today on this machine.
+  const from = today === undefined ? io.today : today;
+  const early = write ? [] : ahead(entries, io.meta, from);
+  if (early.length > 0) {
+    const why = today === undefined
+      ? `which is after today, ${from}. A license cannot have been checked on a day that has not come. Correct the date in meta.json, or the clock or time zone of this machine.`
+      : `which is after ${from}, the date given with --today. Give a date on or after it, or correct the date in meta.json.`;
+    for (const s of early) io.error(`${s.name}: lastChecked is ${s.lastChecked}, ${why}`);
+    return 1;
+  }
   if (days !== undefined) {
-    const from = today === undefined ? io.today : today;
     const list = stale(entries, io.meta, from, Number(days));
     for (const s of list) io.log(`${s.lastChecked === null ? 'no date   ' : s.lastChecked}  ${String(s.days === null ? '' : s.days).padStart(5)} days  ${s.name}  ${s.url}`);
     io.log(`${list.length} of ${entries.length} entries were not checked in the ${days} days before ${from}.`);
@@ -241,7 +274,7 @@ function main(argv, io) {
   return 0;
 }
 
-module.exports = { check, isDate, jobIndex, indexLines, tagLines, replaceSection, render, upToDate, stale, load, main, INDEX, TAGS, INSTALL, API_KEY };
+module.exports = { check, isDate, localDay, ahead, jobIndex, indexLines, tagLines, replaceSection, render, upToDate, stale, load, main, INDEX, TAGS, INSTALL, API_KEY };
 
 if (require.main === module) {
   let meta = null;
@@ -252,7 +285,7 @@ if (require.main === module) {
     process.exitCode = main(process.argv.slice(2), {
       readme: fs.readFileSync(README, 'utf8'),
       meta,
-      today: new Date().toISOString().slice(0, 10),
+      today: localDay(new Date()),
       log: (s) => console.log(s),
       error: (s) => console.error(s),
       write: (text) => fs.writeFileSync(README, text),

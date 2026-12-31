@@ -91,7 +91,7 @@ Do not edit `list.json` by hand. The script reads `README.md` and `meta.json`, w
 - **`languages`**: the one to three languages that hold most of the source files in the repository. Name a second or third only when it has at least a quarter as many files as the first.
 - **`install`**: how you run it. One of `self-run server`, `CLI`, `library`, `browser`, `desktop app`, `agent add-on` or `unknown`.
 - **`apiKey`**: `yes` when the project's own setup guide asks for an account or a key at an outside service before its main job works, `no` when it does not, or `unknown`. A database, a mail server or a key the project makes for itself does not count.
-- **`lastChecked`**: the day you read the LICENSE file in the repository, as year, month and day. Change it only when you read the file again.
+- **`lastChecked`**: the day you read the LICENSE file in the repository, as year, month and day. Change it only when you read the file again. It can be today or earlier, never a later day.
 
 Take every tag from the project's own repository and documents. If they do not settle it, write `unknown` (for languages, `["unknown"]`). Do not guess: an honest `unknown` is better than a wrong tag.
 
@@ -110,7 +110,9 @@ To list the entries whose license has not been checked in the last 30 days, olde
 node scripts/meta.js --stale 30
 ```
 
-Any whole number of days works. Add `--today 2027-03-01` to count from a date you give. This only prints a list. It changes nothing and does not make the check fail.
+Any whole number of days from 0 to 99999 works. Add `--today 2027-03-01` to count from a date you give. Without it the count is from today, the date on your machine in your own time zone. This only prints a list. It changes nothing, and a stale entry does not make the check fail.
+
+A `lastChecked` date after today is a mistake, since nobody can have read a file on a day that has not come. `node scripts/meta.js` reports each such entry and ends with exit code 1, and so does `--stale`, which compares with the `--today` date when you give one. If you are sure the date is right, look at the clock and the time zone of your machine: a date entered late in the day in one time zone is still tomorrow in a zone to the west of it.
 
 ## Update the license check note
 

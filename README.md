@@ -103,7 +103,7 @@ These counts come from `node scripts/stats.js`, which reads this file and nothin
 
 The same list is in `list.json` as data: one record per project with its name, link, description, license and section, plus the totals above. Each record also has the jobs the project does, its [tags](#tags) and the date its license was last checked, written as `2026-12-27`. Those three come from `meta.json`, which is kept by hand. `list.json` is made from this file and `meta.json` with `node scripts/build-json.js`, which uses no network. Run that after you change an entry. A check fails if `list.json`, `meta.json` and this file disagree, or if any entry has no job, no tags or no real date.
 
-To see which entries are due for another look, run `node scripts/meta.js --stale 30`. It lists every entry whose license was not checked in the last 30 days, oldest first. Any whole number of days works.
+To see which entries are due for another look, run `node scripts/meta.js --stale 30`. It lists every entry whose license was not checked in the last 30 days, oldest first. Any whole number of days from 0 to 99999 works. Today is the date on your machine, in your own time zone. An entry dated after today is reported as a mistake, by this command and by the plain check `node scripts/meta.js`, and both then end with exit code 1.
 
 ## Contents
 
