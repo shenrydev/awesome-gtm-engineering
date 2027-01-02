@@ -550,3 +550,26 @@ test('the documents say how many days --stale takes and what a date after today 
   assert.ok(contributing.includes('A `lastChecked` date after today'));
   assert.ok(security.includes('local date'));
 });
+
+test('--write refuses an entry whose lastChecked is after today, names it and writes nothing', () => {
+  // Alpha 2026-12-27, Beta 2026-12-30. The README is out of date, so a write would change it.
+  let r = run(['--write'], { readme: SAMPLE, today: '2026-12-29' });
+  assert.deepStrictEqual([r.code, r.out, r.written], [1, [], []]);
+  assert.deepStrictEqual(r.err, ['Beta: lastChecked is 2026-12-30, which is after today, 2026-12-29. A license cannot have been checked on a day that has not come. Correct the date in meta.json, or the clock or time zone of this machine.']);
+  r = run(['--write'], { readme: SAMPLE, today: '2026-12-01' });
+  assert.deepStrictEqual([r.code, r.out, r.written], [1, [], []]);
+  assert.deepStrictEqual(r.err.map((s) => s.split(':')[0]), ['Alpha', 'Beta']);
+  // The same answer as the plain check and --stale give for the same files on the same day.
+  for (const argv of [[], ['--stale', '30']]) assert.strictEqual(run(argv, { readme: SAMPLE, today: '2026-12-29' }).code, 1, argv.join(' '));
+  // On the day itself and after it, the write goes ahead.
+  for (const today of ['2026-12-30', '2026-12-31', '2027-06-01']) {
+    r = run(['--write'], { readme: SAMPLE, today });
+    assert.deepStrictEqual([r.code, r.err, r.written.length], [0, [], 1], today);
+  }
+  // The documents say so.
+  const src = fs.readFileSync(path.join(ROOT, 'scripts', 'meta.js'), 'utf8');
+  const contributing = fs.readFileSync(path.join(ROOT, 'CONTRIBUTING.md'), 'utf8');
+  assert.ok(src.includes('a lastChecked date after today is a problem and nothing is written'));
+  assert.ok(contributing.includes('`--write` refuses the same way and writes nothing'));
+  assert.ok(readme.includes('`node scripts/meta.js --write`, which then writes nothing'));
+});

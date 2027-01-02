@@ -112,7 +112,7 @@ node scripts/meta.js --stale 30
 
 Any whole number of days from 0 to 99999 works. Add `--today 2027-03-01` to count from a date you give. Without it the count is from today, the date on your machine in your own time zone. This only prints a list. It changes nothing, and a stale entry does not make the check fail.
 
-A `lastChecked` date after today is a mistake, since nobody can have read a file on a day that has not come. `node scripts/meta.js` reports each such entry and ends with exit code 1, and so does `--stale`, which compares with the `--today` date when you give one. If you are sure the date is right, look at the clock and the time zone of your machine: a date entered late in the day in one time zone is still tomorrow in a zone to the west of it.
+A `lastChecked` date after today is a mistake, since nobody can have read a file on a day that has not come. `node scripts/meta.js` reports each such entry and ends with exit code 1, and so does `--stale`, which compares with the `--today` date when you give one. `--write` refuses the same way and writes nothing. If you are sure the date is right, look at the clock and the time zone of your machine: a date entered late in the day in one time zone is still tomorrow in a zone to the west of it.
 
 ## Update the license check note
 

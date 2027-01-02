@@ -8,6 +8,7 @@
 //   node scripts/meta.js             check meta.json against the README, write nothing
 //                                    (a lastChecked date after today is a problem)
 //   node scripts/meta.js --write     write the "Index by job" and "Tags" sections of the README
+//                                    (a lastChecked date after today is a problem and nothing is written)
 //   node scripts/meta.js --stale 30  list entries whose license was not checked in the last 30 days
 //   node scripts/meta.js --stale 30 --today 2027-03-01   the same, counted from a date you give
 const fs = require('node:fs');
@@ -246,8 +247,9 @@ function main(argv, io) {
     return 1;
   }
   // The day to count from: the one given with --today, or today on this machine.
+  // Every mode makes this check, --write included, and it comes before any write.
   const from = today === undefined ? io.today : today;
-  const early = write ? [] : ahead(entries, io.meta, from);
+  const early = ahead(entries, io.meta, from);
   if (early.length > 0) {
     const why = today === undefined
       ? `which is after today, ${from}. A license cannot have been checked on a day that has not come. Correct the date in meta.json, or the clock or time zone of this machine.`
