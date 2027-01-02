@@ -1,9 +1,9 @@
 {
   "source": "README.md",
   "totals": {
-    "projects": 75,
+    "projects": 77,
     "sections": 17,
-    "openSource": 70,
+    "openSource": 72,
     "sourceAvailable": 5
   },
   "sections": [
@@ -65,7 +65,7 @@
     },
     {
       "name": "RevOps calculators and audits",
-      "count": 11
+      "count": 13
     },
     {
       "name": "Agent skills and MCP servers for GTM",
@@ -79,7 +79,7 @@
   "licenses": [
     {
       "name": "MIT",
-      "count": 36
+      "count": 38
     },
     {
       "name": "AGPL-3.0",
@@ -1186,6 +1186,24 @@
       "lastChecked": "2026-12-30"
     },
     {
+      "name": "Discount Impact Calculator",
+      "url": "https://github.com/shenrydev/discount-impact-calculator",
+      "description": "Shows what a discount does to margin per deal and how many more deals it takes to make the same total margin, with a discount ladder.",
+      "license": "MIT",
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Work out what a discount costs"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2027-01-02"
+    },
+    {
       "name": "GTM Systems Scorecard",
       "url": "https://github.com/shenrydev/GTM-Systems-Scorecard",
       "description": "Grades your go-to-market systems from your own answers and ranks the gaps to fix first, in the browser.",
@@ -1220,6 +1238,24 @@
         "apiKey": "no"
       },
       "lastChecked": "2026-12-29"
+    },
+    {
+      "name": "Outbound Math Calculator",
+      "url": "https://github.com/shenrydev/outbound-math-calculator",
+      "description": "Works back from a meetings, pipeline or revenue target to the contacts, accounts and touches it takes, checked against the team's time.",
+      "license": "MIT",
+      "section": "RevOps calculators and audits",
+      "jobs": [
+        "Plan the leads and deals a target needs"
+      ],
+      "tags": {
+        "languages": [
+          "JavaScript"
+        ],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2027-01-02"
     },
     {
       "name": "Pipeline Coverage Calculator",
@@ -1678,6 +1714,7 @@
     {
       "name": "Plan the leads and deals a target needs",
       "projects": [
+        "Outbound Math Calculator",
         "Reverse Funnel Calculator"
       ]
     },
@@ -1820,6 +1857,12 @@
       "name": "Work out sales commission",
       "projects": [
         "Sales Commission Calculator"
+      ]
+    },
+    {
+      "name": "Work out what a discount costs",
+      "projects": [
+        "Discount Impact Calculator"
       ]
     },
     {

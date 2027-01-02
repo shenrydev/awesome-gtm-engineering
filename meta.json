@@ -47,6 +47,7 @@
     "Work out acquisition cost and payback",
     "Work out partner payouts",
     "Work out sales commission",
+    "Work out what a discount costs",
     "Write an account brief from notes"
   ],
   "entries": {
@@ -572,6 +573,15 @@
       },
       "lastChecked": "2026-12-30"
     },
+    "https://github.com/shenrydev/discount-impact-calculator": {
+      "jobs": ["Work out what a discount costs"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2027-01-02"
+    },
     "https://github.com/shenrydev/GTM-Systems-Scorecard": {
       "jobs": ["Grade go-to-market systems"],
       "tags": {
@@ -589,6 +599,15 @@
         "apiKey": "no"
       },
       "lastChecked": "2026-12-29"
+    },
+    "https://github.com/shenrydev/outbound-math-calculator": {
+      "jobs": ["Plan the leads and deals a target needs"],
+      "tags": {
+        "languages": ["JavaScript"],
+        "install": "browser",
+        "apiKey": "no"
+      },
+      "lastChecked": "2027-01-02"
     },
     "https://github.com/shenrydev/pipeline-coverage-calculator": {
       "jobs": ["Check pipeline against a target"],
